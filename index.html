@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دَيَاجِيرُ السَّرَائِر — رواية فلسفية نفسية تحقيقية</title>
+
+  <!-- الخطوط العربية: Amiri للنص الأدبي والعناوين الكلاسيكية، و Cairo لواجهة الاستخدام -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       أنماط القراءة الثلاثة: دياجير (داكن) / مخطوطة (سيبيا) / نهاري (فاتح)
+       ===================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #0d0f12;
+      --bg-secondary: #14171c;
+      --bg-elevated: #1b1f27;
+      --text-primary: #e6dfd3;
+      --text-secondary: #a59c8e;
+      --accent: #c8a45d;
+      --accent-soft: rgba(200, 164, 93, 0.13);
+      --border-color: rgba(200, 164, 93, 0.22);
+      --nav-bg: rgba(13, 15, 18, 0.9);
+      --notebook-bg: rgba(16, 46, 36, 0.42);
+      --notebook-border: #2f7a60;
+      --note-bg: rgba(200, 164, 93, 0.08);
+      --note-border: #c8a45d;
+      --inner-bg: rgba(255, 255, 255, 0.03);
+      --inner-border: #6f685c;
+      --shadow-card: 0 22px 50px rgba(0, 0, 0, 0.55);
+      --hero-glow: radial-gradient(circle at 50% 0%, rgba(200, 164, 93, 0.12), transparent 62%);
+    }
+
+    [data-theme="sepia"] {
+      --bg-primary: #f4ecd8;
+      --bg-secondary: #ece2c9;
+      --bg-elevated: #e5d8ba;
+      --text-primary: #2b2118;
+      --text-secondary: #62503e;
+      --accent: #8b5e34;
+      --accent-soft: rgba(139, 94, 52, 0.12);
+      --border-color: rgba(139, 94, 52, 0.28);
+      --nav-bg: rgba(244, 236, 216, 0.92);
+      --notebook-bg: rgba(34, 78, 58, 0.11);
+      --notebook-border: #2f6b51;
+      --note-bg: rgba(139, 94, 52, 0.1);
+      --note-border: #8b5e34;
+      --inner-bg: rgba(43, 33, 24, 0.06);
+      --inner-border: #7a6652;
+      --shadow-card: 0 18px 40px rgba(43, 33, 24, 0.11);
+      --hero-glow: radial-gradient(circle at 50% 0%, rgba(139, 94, 52, 0.13), transparent 62%);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #faf9f6;
+      --bg-secondary: #f2f0ea;
+      --bg-elevated: #ffffff;
+      --text-primary: #1e1e1e;
+      --text-secondary: #595d62;
+      --accent: #7c6334;
+      --accent-soft: rgba(124, 99, 52, 0.1);
+      --border-color: rgba(124, 99, 52, 0.24);
+      --nav-bg: rgba(250, 249, 246, 0.92);
+      --notebook-bg: rgba(28, 74, 56, 0.07);
+      --notebook-border: #2f6b51;
+      --note-bg: rgba(124, 99, 52, 0.08);
+      --note-border: #7c6334;
+      --inner-bg: rgba(30, 30, 30, 0.04);
+      --inner-border: #6c6c6c;
+      --shadow-card: 0 16px 36px rgba(30, 30, 30, 0.08);
+      --hero-glow: radial-gradient(circle at 50% 0%, rgba(124, 99, 52, 0.08), transparent 62%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-primary);
+      background-image: var(--hero-glow);
+      color: var(--text-primary);
+      font-family: 'Cairo', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-serif-ar { font-family: 'Amiri', serif; }
+    .font-ui { font-family: 'Cairo', sans-serif; }
+
+    /* نسيج هندسي خفيف للخلفية في الغلاف */
+    .parchment-pattern {
+      background-image:
+        radial-gradient(rgba(200, 164, 93, 0.07) 1px, transparent 1px),
+        radial-gradient(rgba(200, 164, 93, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* شريط تقدم القراءة */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #e7c98c, var(--accent));
+      z-index: 100;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 10px rgba(200, 164, 93, 0.55);
+      display: none;
+    }
+
+    .site-nav {
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .surface-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+    }
+
+    /* نص الرواية */
+    .novel-prose {
+      font-family: 'Amiri', serif;
+      font-size: var(--reader-font-size, 1.38rem);
+      line-height: var(--reader-line-height, 2.2);
+      color: var(--text-primary);
+    }
+
+    .novel-prose p {
+      margin-bottom: 1.35em;
+      text-align: justify;
+    }
+
+    /* بطاقة دفتر ليلى الأخضر */
+    .notebook-card {
+      background-color: var(--notebook-bg);
+      border: 1px solid var(--border-color);
+      border-right: 4px solid var(--notebook-border);
+      border-radius: 0.75rem;
+      padding: 1.3rem 1.55rem;
+      margin: 1.85rem 0;
+      position: relative;
+      font-style: italic;
+    }
+
+    .notebook-card::before {
+      content: 'دفتر ليلى الأخضر';
+      position: absolute;
+      top: -0.78rem;
+      left: 1rem;
+      background-color: var(--bg-secondary);
+      color: var(--accent);
+      font-family: 'Cairo', sans-serif;
+      font-style: normal;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .notebook-card p:last-child { margin-bottom: 0; }
+
+    /* بطاقة القصاصة المطويّة */
+    .note-slip {
+      background-color: var(--note-bg);
+      border: 1px dashed var(--note-border);
+      border-radius: 0.65rem;
+      padding: 1.15rem 1.5rem;
+      margin: 1.8rem auto;
+      max-width: 92%;
+      position: relative;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .note-slip::before {
+      content: 'قصاصة مطويّة';
+      position: absolute;
+      top: -0.72rem;
+      right: 1rem;
+      background-color: var(--bg-secondary);
+      color: var(--accent);
+      font-family: 'Cairo', sans-serif;
+      font-style: normal;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.08rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .note-slip p { margin-bottom: 0 !important; text-align: center !important; }
+
+    /* الصوت الباطني ليونس */
+    .inner-voice-box {
+      background-color: var(--inner-bg);
+      border-right: 3px solid var(--inner-border);
+      padding: 1rem 1.35rem;
+      margin: 1.5rem 0.75rem 1.5rem 0;
+      border-radius: 0.45rem;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .inner-voice-box p { margin-bottom: 0 !important; }
+
+    /* نداء الأذان بوقفة أدبية مهيبة */
+    .adhan-call {
+      text-align: center !important;
+      font-family: 'Amiri', serif;
+      font-size: 1.35em;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      padding: 1.1rem 1.5rem;
+      margin: 2rem auto;
+      max-width: 82%;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+    }
+
+    /* تنسيق الآية الكريمة */
+    .quran-verse {
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0 0.2rem;
+    }
+
+    /* اقتباس سؤال ليلى على لسان إدريس */
+    .layla-quote {
+      display: block;
+      margin: 0.9rem 0;
+      padding: 0.85rem 1.25rem;
+      background-color: var(--notebook-bg);
+      border-right: 3px solid var(--notebook-border);
+      border-radius: 0.5rem;
+      font-style: italic;
+    }
+
+    /* فاصل المشاهد المزخرف */
+    .ornamental-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2.75rem 0;
+      color: var(--accent);
+      opacity: 0.85;
+      user-select: none;
+    }
+
+    .ornamental-divider::before,
+    .ornamental-divider::after {
+      content: '';
+      height: 1px;
+      width: 5rem;
+      background: linear-gradient(to left, transparent, var(--accent), transparent);
+    }
+
+    /* وضع التركيز */
+    body.focus-mode .site-nav,
+    body.focus-mode #reader-controls-bar,
+    body.focus-mode #reader-chapter-bar,
+    body.focus-mode footer {
+      display: none !important;
+    }
+
+    body.focus-mode #reader-article-wrap {
+      max-width: 780px;
+      margin-inline: auto;
+    }
+
+    #exit-focus-btn { display: none; }
+    body.focus-mode #exit-focus-btn { display: inline-flex; }
+
+    /* إظهار وإخفاء الأقسام */
+    .view-section { display: none; animation: fadeSlide 0.32s ease; }
+    .view-section.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes clockGlow {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(200, 164, 93, 0.22)); }
+      50% { filter: drop-shadow(0 0 22px rgba(200, 164, 93, 0.42)); }
+    }
+    .clock-aura { animation: clockGlow 6s ease-in-out infinite; }
+
+    /* شريط التمرير */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  </style>
+</head>
+<body class="selection:bg-[#c8a45d]/30">
+
+  <!-- شريط التقدم عند القراءة -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- زر الخروج العائم من وضع التركيز -->
+  <button
+    id="exit-focus-btn"
+    onclick="toggleFocusMode(false)"
+    class="fixed top-4 left-4 z-50 items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold surface-elevated text-[var(--accent)] shadow-xl hover:scale-105 transition cursor-pointer"
+  >
+    <span>✕</span>
+    <span>إنهاء وضع التركيز</span>
+  </button>
+
+  <!-- إشعار Toast مخصص (بديل alert) -->
+  <div
+    id="toast-box"
+    class="fixed bottom-5 left-5 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-xl surface-elevated text-xs sm:text-sm font-semibold shadow-2xl border border-[var(--accent)]"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="text-[var(--accent)]">✦</span>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- نافذة تأكيد مخصصة (بديل confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 space-y-5">
+      <h3 class="font-serif-ar text-2xl font-bold text-[var(--accent)]">تأكيد الإجراء</h3>
+      <p id="confirm-message" class="text-sm text-[var(--text-secondary)] leading-7"></p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl surface-elevated text-xs font-semibold cursor-pointer">
+          إلغاء
+        </button>
+        <button id="confirm-ok-btn" class="px-5 py-2 rounded-xl bg-red-700 text-white text-xs font-bold hover:bg-red-800 transition cursor-pointer">
+          تأكيد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط التنقل العلوي -->
+  <header class="site-nav sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- الشعار -->
+      <button onclick="switchSection('cover')" class="flex items-center gap-3 text-right group cursor-pointer">
+        <span class="w-9 h-9 rounded-full flex items-center justify-center border border-[var(--border-color)] bg-[var(--accent-soft)] text-[var(--accent)] font-serif-ar text-xl font-bold">
+          د
+        </span>
+        <div>
+          <div class="font-serif-ar text-xl sm:text-2xl font-bold leading-none text-[var(--accent)] group-hover:opacity-90 transition">
+            دَيَاجِيرُ السَّرَائِر
+          </div>
+          <div class="text-[11px] text-[var(--text-secondary)] mt-0.5 hidden sm:block">
+            رواية فلسفية، نفسية، تحقيقية
+          </div>
+        </div>
+      </button>
+
+      <!-- التبويبات (شاشات متوسطة وكبيرة) -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="التنقل الرئيسي">
+        <button data-nav="cover" onclick="switchSection('cover')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">الغلاف</button>
+        <button data-nav="reader" onclick="switchSection('reader')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">القارئ</button>
+        <button data-nav="vault" onclick="switchSection('vault')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">خزانة السرائر</button>
+        <button data-nav="writer" onclick="switchSection('writer')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">ركن الكاتب</button>
+      </nav>
+
+      <!-- مبدّل الأنماط + قائمة الجوال -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center rounded-full p-1 surface-elevated" role="group" aria-label="أنماط القراءة">
+          <button onclick="setTheme('dark')" data-theme-btn="dark" class="theme-btn px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">دياجير</button>
+          <button onclick="setTheme('sepia')" data-theme-btn="sepia" class="theme-btn px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">مخطوطة</button>
+          <button onclick="setTheme('light')" data-theme-btn="light" class="theme-btn px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">نهاري</button>
+        </div>
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg surface-elevated text-[var(--accent)] cursor-pointer" aria-label="القائمة">☰</button>
+      </div>
+    </div>
+
+    <!-- قائمة الجوال -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--border-color)] bg-[var(--bg-secondary)] px-4 py-3 space-y-1">
+      <button data-nav="cover" onclick="switchSection('cover'); toggleMobileMenu(false)" class="nav-btn w-full text-right px-4 py-2.5 rounded-lg text-sm font-semibold block">الغلاف</button>
+      <button data-nav="reader" onclick="switchSection('reader'); toggleMobileMenu(false)" class="nav-btn w-full text-right px-4 py-2.5 rounded-lg text-sm font-semibold block">القارئ</button>
+      <button data-nav="vault" onclick="switchSection('vault'); toggleMobileMenu(false)" class="nav-btn w-full text-right px-4 py-2.5 rounded-lg text-sm font-semibold block">خزانة السرائر</button>
+      <button data-nav="writer" onclick="switchSection('writer'); toggleMobileMenu(false)" class="nav-btn w-full text-right px-4 py-2.5 rounded-lg text-sm font-semibold block">ركن الكاتب</button>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- =================================================================
+         القسم 1: الغلاف (Cover / Landing)
+         ================================================================= -->
+    <section id="section-cover" class="view-section active space-y-12">
+      <div class="surface-card parchment-pattern rounded-3xl p-6 sm:p-12 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+          <!-- العنوان والسؤال الفلسفي -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-color)]">
+              <span>✦</span>
+              <span>رواية فلسفية، نفسية، تحقيقية، ذات جذور إنسانية وإيمانية</span>
+            </div>
+
+            <h1 class="font-serif-ar text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight text-[var(--accent)]">
+              دَيَاجِيرُ السَّرَائِر
+            </h1>
+
+            <blockquote class="surface-elevated rounded-2xl p-5 sm:p-6 border-r-4 border-r-[var(--accent)] text-right relative">
+              <div class="text-xs font-bold text-[var(--accent)] mb-2">السؤال الفلسفي المركزي</div>
+              <p class="font-serif-ar text-xl sm:text-2xl leading-relaxed">
+                «أيهما أشد ظلمة: الأسرار التي أخفاها الناس عن الآخرين، أم الحقائق التي أخفوها عن أنفسهم؟»
+              </p>
+            </blockquote>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <button
+                onclick="openChapter(0)"
+                class="px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base bg-[var(--accent)] text-[#0d0f12] hover:opacity-90 transition shadow-lg cursor-pointer"
+              >
+                ابدأ القراءة — الفصل الأول
+              </button>
+              <button
+                onclick="openChapter(1)"
+                class="px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base surface-elevated text-[var(--accent)] border border-[var(--accent)]/60 hover:bg-[var(--accent-soft)] transition cursor-pointer"
+              >
+                انتقل إلى الفصل الثاني
+              </button>
+              <button
+                onclick="openChapter(2)"
+                class="px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base surface-elevated text-[var(--accent)] border border-[var(--accent)]/60 hover:bg-[var(--accent-soft)] transition cursor-pointer"
+              >
+                انتقل إلى الفصل الثالث
+              </button>
+            </div>
+          </div>
+
+          <!-- الساعة العتيقة المتوقفة عند 08:17 -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="p-3">
+              <svg viewBox="0 0 260 260" class="w-56 h-56 sm:w-64 sm:h-64 clock-aura" role="img" aria-label="ساعة حائط عتيقة متوقفة عند الثامنة وسبع عشرة دقيقة">
+                <defs>
+                  <radialGradient id="dialGrad" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#1f232c" />
+                    <stop offset="100%" stop-color="#0d0f12" />
+                  </radialGradient>
+                  <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e5c78a" />
+                    <stop offset="50%" stop-color="#c8a45d" />
+                    <stop offset="100%" stop-color="#6e5222" />
+                  </linearGradient>
+                </defs>
+                <circle cx="130" cy="130" r="120" fill="url(#dialGrad)" stroke="url(#brassGrad)" stroke-width="6" />
+                <circle cx="130" cy="130" r="109" fill="none" stroke="#c8a45d" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 4" />
+                <circle cx="130" cy="130" r="95" fill="none" stroke="#c8a45d" stroke-opacity="0.18" stroke-width="1" />
+
+                <!-- علامات الساعات -->
+                <g stroke="#c8a45d" stroke-linecap="round">
+                  <line x1="130" y1="26" x2="130" y2="39" stroke-width="3" />
+                  <line x1="182" y1="40" x2="177" y2="49" stroke-width="1.8" opacity="0.7" />
+                  <line x1="220" y1="78" x2="211" y2="83" stroke-width="1.8" opacity="0.7" />
+                  <line x1="234" y1="130" x2="221" y2="130" stroke-width="3" />
+                  <line x1="220" y1="182" x2="211" y2="177" stroke-width="1.8" opacity="0.7" />
+                  <line x1="182" y1="220" x2="177" y2="211" stroke-width="1.8" opacity="0.7" />
+                  <line x1="130" y1="234" x2="130" y2="221" stroke-width="3" />
+                  <line x1="78" y1="220" x2="83" y2="211" stroke-width="1.8" opacity="0.7" />
+                  <line x1="40" y1="182" x2="49" y2="177" stroke-width="1.8" opacity="0.7" />
+                  <line x1="26" y1="130" x2="39" y2="130" stroke-width="3" />
+                  <line x1="40" y1="78" x2="49" y2="83" stroke-width="1.8" opacity="0.7" />
+                  <line x1="78" y1="40" x2="83" y2="49" stroke-width="1.8" opacity="0.7" />
+                </g>
+
+                <!-- أرقام عربية -->
+                <g fill="#dfd0b0" font-family="Amiri, serif" font-size="16" text-anchor="middle" dominant-baseline="middle" opacity="0.9">
+                  <text x="130" y="53">١٢</text>
+                  <text x="207" y="132">٣</text>
+                  <text x="130" y="209">٦</text>
+                  <text x="53" y="132">٩</text>
+                </g>
+
+                <!-- عقرب الساعات: 08:17 => 248.5 درجة -->
+                <g transform="rotate(248.5 130 130)">
+                  <line x1="130" y1="142" x2="130" y2="74" stroke="#e6dfd3" stroke-width="4.5" stroke-linecap="round" />
+                </g>
+                <!-- عقرب الدقائق: 17 دقيقة => 102 درجة -->
+                <g transform="rotate(102 130 130)">
+                  <line x1="130" y1="146" x2="130" y2="48" stroke="#c8a45d" stroke-width="2.8" stroke-linecap="round" />
+                </g>
+                <circle cx="130" cy="130" r="6.5" fill="#e5c78a" stroke="#0d0f12" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="text-center mt-1">
+              <div class="font-serif-ar text-xl font-bold text-[var(--accent)]">٠٨:١٧</div>
+              <div class="text-xs text-[var(--text-secondary)]">«متوقّفة عند الدقيقة السابعة عشرة بعد الثامنة»</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- الركائز الفكرية والفلسفية للرواية -->
+      <div class="space-y-5">
+        <div class="text-center sm:text-right">
+          <h2 class="font-serif-ar text-2xl sm:text-3xl font-bold text-[var(--accent)]">محاور الرواية وركائزها</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="surface-card rounded-2xl p-5 space-y-2">
+            <div class="text-[var(--accent)] font-bold text-sm">✦ طبيعة الشر داخل الإنسان</div>
+            <p class="text-xs leading-6 text-[var(--text-secondary)]">كيف يتسلّل الشر لا بوجه وحشٍ غريب، بل عبر التبرير والضرورة وخوف الإنسان على أمنه.</p>
+          </div>
+          <div class="surface-card rounded-2xl p-5 space-y-2">
+            <div class="text-[var(--accent)] font-bold text-sm">✦ الذنب والمسؤولية الأخلاقية</div>
+            <p class="text-xs leading-6 text-[var(--text-secondary)]">هل يُعفى الإنسان من نتائج فعله بحسن نيته؟ وكيف يقف بريئاً أمام الناس ومداناً أمام ضميره؟</p>
+          </div>
+          <div class="surface-card rounded-2xl p-5 space-y-2">
+            <div class="text-[var(--accent)] font-bold text-sm">✦ الصمت والتواطؤ</div>
+            <p class="text-xs leading-6 text-[var(--text-secondary)]">الخيط الدقيق بين الستر الذي يصون الضعيف، والكتمان الذي يشتري به الخائف سكينة زائفة.</p>
+          </div>
+          <div class="surface-card rounded-2xl p-5 space-y-2">
+            <div class="text-[var(--accent)] font-bold text-sm">✦ الذاكرة وما تخفيه</div>
+            <p class="text-xs leading-6 text-[var(--text-secondary)]">حين تعيد النفس ترتيب الوقائع لتحتمي من الألم، فتغدو الذكرى شاهداً ناقصاً يطلب الاستكمال.</p>
+          </div>
+          <div class="surface-card rounded-2xl p-5 space-y-2 sm:col-span-2 lg:col-span-1">
+            <div class="text-[var(--accent)] font-bold text-sm">✦ الإيمان والشك والضمير</div>
+            <p class="text-xs leading-6 text-[var(--text-secondary)]">أسئلة إيمانية عميقة تنبض من قلب المواقف والاختيارات الإنسانية، بعيداً عن الوعظ المباشر.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         القسم 2: القارئ (Full Novel Reader)
+         ================================================================= -->
+    <section id="section-reader" class="view-section space-y-6">
+      <!-- شريط اختيار الفصول -->
+      <div id="reader-chapter-bar" class="surface-card rounded-2xl p-4 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-[var(--accent)] ml-2">الفصول:</span>
+        <div id="chapter-selector-pills" class="flex flex-wrap items-center gap-2">
+          <!-- يُملأ ديناميكياً -->
+        </div>
+      </div>
+
+      <!-- شريط أدوات القراءة -->
+      <div id="reader-controls-bar" class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-[var(--text-secondary)]">
+          <span id="reader-meta-label" class="font-bold text-[var(--accent)]"></span>
+          <span>•</span>
+          <span id="reader-meta-time"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- حجم الخط -->
+          <div class="flex items-center gap-1 surface-elevated rounded-lg p-1">
+            <button onclick="adjustFontSize(-0.1)" class="px-2.5 py-1 text-xs font-bold hover:text-[var(--accent)] cursor-pointer" title="تصغير الخط">أ-</button>
+            <span class="text-xs text-[var(--text-secondary)] px-1">الخط</span>
+            <button onclick="adjustFontSize(0.1)" class="px-2.5 py-1 text-xs font-bold hover:text-[var(--accent)] cursor-pointer" title="تكبير الخط">أ+</button>
+          </div>
+
+          <!-- تباعد الأسطر -->
+          <button onclick="cycleLineHeight()" id="line-height-btn" class="px-3 py-1.5 rounded-lg surface-elevated text-xs font-semibold hover:border-[var(--accent)] transition cursor-pointer">
+            التباعد: متوازن
+          </button>
+
+          <!-- وضع التركيز -->
+          <button onclick="toggleFocusMode(true)" class="px-3.5 py-1.5 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-color)] text-xs font-bold hover:opacity-90 transition cursor-pointer">
+            وضع التركيز
+          </button>
+        </div>
+      </div>
+
+      <!-- ورقة النص الأدبي -->
+      <div id="reader-article-wrap" class="max-w-4xl mx-auto">
+        <article class="surface-card rounded-3xl p-6 sm:p-12 md:p-16">
+          <header class="text-center border-b border-[var(--border-color)] pb-8 mb-10 space-y-3">
+            <div id="reader-ch-label" class="text-xs sm:text-sm font-bold tracking-wider text-[var(--accent)]"></div>
+            <h1 id="reader-ch-title" class="font-serif-ar text-3xl sm:text-5xl font-bold"></h1>
+            <div class="flex items-center justify-center gap-3 pt-2 text-[var(--accent)] opacity-75">
+              <span class="w-12 h-px bg-[var(--accent)]"></span>
+              <span>✦</span>
+              <span class="w-12 h-px bg-[var(--accent)]"></span>
+            </div>
+          </header>
+
+          <div id="reader-ch-content" class="novel-prose">
+            <!-- يُملأ النص الكامل هنا -->
+          </div>
+
+          <!-- التنقل أسفل الفصل -->
+          <div class="mt-14 pt-8 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-4">
+            <button
+              id="btn-prev-chapter"
+              onclick="navigateChapter(-1)"
+              class="px-5 py-3 rounded-xl surface-elevated text-sm font-semibold hover:border-[var(--accent)] transition disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+            >
+              → الفصل السابق
+            </button>
+
+            <button
+              onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+              class="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent)] transition cursor-pointer"
+            >
+              العودة إلى الأعلى ↑
+            </button>
+
+            <button
+              id="btn-next-chapter"
+              onclick="navigateChapter(1)"
+              class="px-5 py-3 rounded-xl bg-[var(--accent)] text-[#0d0f12] text-sm font-bold hover:opacity-90 transition disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+            >
+              الفصل التالي ←
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         القسم 3: خزانة السرائر (Characters & Symbols Vault)
+         ================================================================= -->
+    <section id="section-vault" class="view-section space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <div class="text-xs font-bold text-[var(--accent)]">✦ أرشيف العالم الروائي ✦</div>
+        <h2 class="font-serif-ar text-3xl sm:text-4xl font-bold text-[var(--accent)]">خزانة السرائر</h2>
+        <p class="text-sm text-[var(--text-secondary)] leading-7">
+          الشخصيات والرموز والمفاتيح المادية كما وردت في الفصول المثبتة.
+        </p>
+      </div>
+
+      <!-- تبويبات التصفية -->
+      <div class="flex items-center justify-center gap-3">
+        <button id="vault-tab-chars" onclick="switchVaultTab('chars')" class="px-6 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer">
+          الشخصيات (٦)
+        </button>
+        <button id="vault-tab-symbols" onclick="switchVaultTab('symbols')" class="px-6 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer">
+          الرموز والمفاتيح (١٠)
+        </button>
+      </div>
+
+      <!-- بطاقات الشخصيات -->
+      <div id="vault-chars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif-ar text-2xl font-bold text-[var(--accent)]">يونس</h3>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-semibold">الابن • ٢٢ عاماً</span>
+          </div>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            شابّ في الثانية والعشرين نشأ في بيت محقّقٍ صارم، فتعلّم قراءة الوجوه وكتم السؤال. بعد دفتر أمّه ومواجهة إدريس، ينقلب غضبه إلى سكونٍ صلبٍ بارد، وتنفتح أوّل فجوةٍ غامضةٍ في ذاكرته عن صرخة لم يسمعها، وهو عاقدُ العزم على انتزاع حقّ أمّه لا أن يصير شبيهاً بمن قتلوها.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif-ar text-2xl font-bold text-[var(--accent)]">آدم</h3>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-semibold">الأب والمحقّق</span>
+          </div>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            أنزه وأدقّ محقّقٍ عرفته البلدة؛ كُسِر ظهره حين وصل ملفّه إلى ربط سماسرة الدم بأعلى كراسي الدولة، فابتلع صمته ثمانية عشر عاماً ليحرس حياة ابنه. التقط بذكائه رائحة الكافور على كمّ قميص يونس، ورأى في عينيه تلك النظرة الساكنة التي لم يظنّ أنّه سيراها مرّةً أخرى.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif-ar text-2xl font-bold text-[var(--accent)]">ليلى</h3>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-semibold">الأم الغائبة الحاضرة</span>
+          </div>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            الأمّ الغائبة وصاحبة الدفتر الأخضر؛ امرأةٌ جمعت بين الإيمان العميق والجرأة على مساءلة الصمت. قبل مقتلها بأسبوع زارت إدريس تحمل همّ خطأ قديمٍ لم يُكشف بعد، وظلّت عبارتها «النيّة لا تمحو الأثر» تلاحق الأحياء من وراء غيابها.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif-ar text-2xl font-bold text-[var(--accent)]">الخال هارون</h3>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-semibold">أخو ليلى</span>
+          </div>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            أخو ليلى والموظّف السابق على تخوم الدائرة الحكومية؛ اشترى بالسكوت والتغاضي سلامة أخته فخسرها وعاش في شيخوخةٍ وحيدة. مكالمته المذعورة بالرقم الباهت صباحاً كانت الشرارة التي حرّكت عيون المراقبة نحو ابن أخته.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif-ar text-2xl font-bold text-[var(--accent)]">إدريس</h3>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-semibold">الصديق المنعزل</span>
+          </div>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            رفيق هارون القديم؛ أغلق نوافذه الثلاث بالحديد منذ اليوم الثالث لعزاء ليلى حين رأى رجال الدائرة يقرؤون الفاتحة برائحة العود في الصفّ الأوّل. يعيش بين كتب الفقه والقانون والكافور، وخاض مع يونس صداماً دينيّاً وفكريّاً كشف جرح كلّ منهما.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif-ar text-2xl font-bold text-[var(--accent)]">المراقب (عين الظلّ)</h3>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-semibold">ظلّ المتابعة</span>
+          </div>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            رجلٌ عاديّ الهيئة بقميصٍ فاتحٍ ووجهٍ مألوفٍ كوجوه الموظّفين والسائقين؛ تحرّك إثر مكالمة هارون صباحاً لرصد عطفة الجامع، وتعقّب يونس بهدوءٍ رتيبٍ حتّى باب بيت آدم بأمرٍ واحد: البقاء على مسافة وعدم الاقتراب.
+          </p>
+        </div>
+      </div>
+
+      <!-- بطاقات الرموز والمفاتيح -->
+      <div id="vault-symbols-grid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="surface-elevated rounded-2xl p-6 space-y-2.5">
+          <h3 class="font-serif-ar text-xl font-bold text-[var(--accent)]">الساعة المتوقّفة (٠٨:١٧)</h3>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            لم تتعطّل، بل نزع آدم بطاريتها عمداً عند الدقيقة التي عاد فيها إلى البيت ووجد الكارثة وابنه ساكناً في الممر.
+          </p>
+        </div>
+
+        <div class="surface-elevated rounded-2xl p-6 space-y-2.5">
+          <h3 class="font-serif-ar text-xl font-bold text-[var(--accent)]">الدفتر الأخضر والورقات الثلاث المقطوعة</h3>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            محفوظ في درج مكتب ليلى؛ ثلاث ورقات قبل نهايته جُزّت بشفرة هادئة لم تُمسّ بها يد آدم.
+          </p>
+        </div>
+
+        <div class="surface-elevated rounded-2xl p-6 space-y-2.5">
+          <h3 class="font-serif-ar text-xl font-bold text-[var(--accent)]">المزهرية الفارغة</h3>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            للأغصان البرية التي كانت ليلى تقطفها، رمز لحضور الغياب في بيت جمدت تفاصيله.
+          </p>
+        </div>
+
+        <div class="surface-elevated rounded-2xl p-6 space-y-2.5">
+          <h3 class="font-serif-ar text-xl font-bold text-[var(--accent)]">الصورة العائلية</h3>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            ليلى تنظر إلى يونس لا إلى العدسة، وآدم يواجه العدسة بثبات من ظنّ أنه قادر على حماية الجميع.
+          </p>
+        </div>
+
+        <div class="surface-elevated rounded-2xl p-6 space-y-2.5">
+          <h3 class="font-serif-ar text-xl font-bold text-[var(--accent)]">القصاصتان المطويّتان</h3>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            وصية ليلى («ابدأ بمن تخشى أن تظلمه») والقصاصة التي تحمل التاريخ القديم واسم الدائرة الحكومية.
+          </p>
+        </div>
+
+        <div class="surface-elevated rounded-2xl p-6 space-y-2.5">
+          <h3 class="font-serif-ar text-xl font-bold text-[var(--accent)]">الرقم الباهت لدى هارون</h3>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            ورقة مطويّة أخرجها الخال من درجه القديم بعد خروج يونس، تفتح الخيط نحو العيون التي لا تنام.
+          </p>
+        </div>
+
+        <div class="surface-elevated rounded-2xl p-6 space-y-2.5">
+          <h3 class="font-serif-ar text-xl font-bold text-[var(--accent)]">نوافذ إدريس الموصدة بالصدأ</h3>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            ثلاث نوافذ خشبية التحمت أقفالها الحديدية بالخشب؛ رمز العزلة المعلّقة بين الورع واتّقاء الفتنة، وبين الجبن والهروب.
+          </p>
+        </div>
+
+        <div class="surface-elevated rounded-2xl p-6 space-y-2.5">
+          <h3 class="font-serif-ar text-xl font-bold text-[var(--accent)]">الكافور والورق الرطب</h3>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            الرائحة الحادّة التي يحفظ بها إدريس مجلّداته من الأَرَضة، والتي علقت بكمّ قميص يونس فكشفت للمحقّق آدم خلال ثلاث ثوانٍ إلى أين ذهب ابنه.
+          </p>
+        </div>
+
+        <div class="surface-elevated rounded-2xl p-6 space-y-2.5">
+          <h3 class="font-serif-ar text-xl font-bold text-[var(--accent)]">عزاء اليوم الثالث وعطر العود</h3>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            اللحظة التي فقد فيها إدريس بساطة الأسئلة؛ حين جاء رجال الدائرة بثياب ناصعة يقرؤون الفاتحة في الصفّ الأول، فارتدى الباطل ثوب الوقار والنظام.
+          </p>
+        </div>
+
+        <div class="surface-elevated rounded-2xl p-6 space-y-2.5">
+          <h3 class="font-serif-ar text-xl font-bold text-[var(--accent)]">أذان الظهر في عطفة الجامع</h3>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            النداء الذي شقّ الصمت في ذروة الصدام الديني؛ كلمة واحدة نزلت على قلبين متباعدين—سمع فيها يونس صغَر المتجبّرين، وسمع فيها إدريس هوان الإنسان وخيبة العلم بلا شجاعة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         القسم 4: ركن الكاتب (Writer's Corner)
+         ================================================================= -->
+    <section id="section-writer" class="view-section space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <div class="text-xs font-bold text-[var(--accent)]">✦ مساحة التأليف والحفظ المحلي ✦</div>
+        <h2 class="font-serif-ar text-3xl sm:text-4xl font-bold text-[var(--accent)]">ركن الكاتب</h2>
+        <p class="text-sm text-[var(--text-secondary)] leading-7">
+          أضف الفصول القادمة وعدّلها لتُحفظ تلقائياً في متصفحك، وصدّر الرواية كاملة بصيغة نصية نظيفة في أي وقت.
+        </p>
+      </div>
+
+      <!-- إحصائيات حية -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="surface-card rounded-2xl p-5 text-center">
+          <div class="text-xs text-[var(--text-secondary)]">إجمالي الفصول</div>
+          <div id="stat-chapters" class="font-serif-ar text-3xl font-bold text-[var(--accent)] mt-1">٣</div>
+        </div>
+        <div class="surface-card rounded-2xl p-5 text-center">
+          <div class="text-xs text-[var(--text-secondary)]">إجمالي الكلمات في الرواية</div>
+          <div id="stat-words" class="font-serif-ar text-3xl font-bold text-[var(--accent)] mt-1">٠</div>
+        </div>
+        <div class="surface-card rounded-2xl p-5 flex flex-col items-center justify-center gap-2">
+          <button
+            onclick="exportNovelTxt()"
+            class="w-full px-4 py-2.5 rounded-xl bg-[var(--accent)] text-[#0d0f12] text-xs sm:text-sm font-bold hover:opacity-90 transition cursor-pointer"
+          >
+            تصدير الرواية كاملة (.txt)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- نموذج إضافة / تعديل فصل -->
+        <form id="writer-form" onsubmit="saveCustomChapter(event)" class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <input type="hidden" id="edit-chapter-id" value="" />
+
+          <div class="flex items-center justify-between">
+            <h3 id="writer-form-heading" class="font-serif-ar text-2xl font-bold text-[var(--accent)]">إضافة فصل جديد</h3>
+            <button type="button" id="cancel-edit-btn" onclick="resetWriterForm()" class="hidden text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent)] cursor-pointer">
+              إلغاء التعديل
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-ch-label" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">رقم / عنوان الفصل</label>
+              <input
+                id="input-ch-label"
+                type="text"
+                required
+                placeholder="مثال: الفصل الرابع"
+                class="w-full px-4 py-2.5 rounded-xl surface-elevated text-sm focus:outline-none focus:border-[var(--accent)]"
+              />
+            </div>
+            <div>
+              <label for="input-ch-subtitle" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">العنوان الفرعي</label>
+              <input
+                id="input-ch-subtitle"
+                type="text"
+                required
+                placeholder="مثال: خلف النافذة المغلقة"
+                class="w-full px-4 py-2.5 rounded-xl surface-elevated text-sm focus:outline-none focus:border-[var(--accent)]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="input-ch-body" class="text-xs font-semibold text-[var(--text-secondary)]">نص الفصل</label>
+              <span id="live-draft-words" class="text-[11px] text-[var(--accent)] font-semibold">٠ كلمة</span>
+            </div>
+            <textarea
+              id="input-ch-body"
+              rows="11"
+              required
+              oninput="updateLiveDraftWords()"
+              placeholder="اكتب نص الفصل هنا... افصل بين الفقرات بسطر فارغ، واستخدم * * * لفاصل المشاهد."
+              class="w-full px-4 py-3 rounded-xl surface-elevated font-serif-ar text-lg leading-9 focus:outline-none focus:border-[var(--accent)]"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-3">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-[var(--accent)] text-[#0d0f12] font-bold text-sm hover:opacity-90 transition cursor-pointer">
+              حفظ الفصل في الرواية
+            </button>
+          </div>
+        </form>
+
+        <!-- قائمة الفصول المضافة محلياً + استعادة الافتراضي -->
+        <div class="lg:col-span-5 surface-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-[var(--border-color)] pb-3">
+            <h3 class="font-serif-ar text-xl font-bold text-[var(--accent)]">الفصول المضافة محلياً</h3>
+            <button
+              type="button"
+              onclick="confirmRestoreDefaults()"
+              class="text-xs font-semibold text-red-400 hover:underline cursor-pointer"
+            >
+              استعادة الافتراضي
+            </button>
+          </div>
+
+          <div id="custom-chapters-list" class="space-y-3 text-sm">
+            <!-- يُملأ ديناميكياً -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="border-t border-[var(--border-color)] mt-16 py-8 text-center text-xs text-[var(--text-secondary)]">
+    <div class="max-w-6xl mx-auto px-4 space-y-2">
+      <div class="font-serif-ar text-xl font-bold text-[var(--accent)]">دَيَاجِيرُ السَّرَائِر</div>
+      <p>منصة قراءة أدبية مصممة خصيصاً لرواية «دَيَاجِيرُ السَّرَائِر» — جميع الحقوق محفوظة للكاتب.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       النصوص الكاملة وغير المختصرة للفصل الأول والفصل الثاني
+       ===================================================================== */
+    const CHAPTER_1_RAW = `لم يكن يونس يخشى أن تكون الحقيقة مؤلمة؛ فقد أمضى أعواماً طويلة يتخيّل لها وجوهاً شتّى، حتى ألف في مخيّلته أشدّها قسوة. إنما كان يخشى أمراً آخر، أشدّ خفاءً وأعظم وطأة: أن يكون قد عاش عمره كلّه في ظلّ حكاية لم تقع على الصورة التي رُويت له، وأن يكون الرجل الذي علّمه ألّا يطمئن إلى رواية قبل تمحيصها، قد أمضى ثمانية عشر عاماً يطالبه بالتصديق، من غير أن يمنحه حقّ السؤال.
+
+كان يخشى أن تكون حياته قد بُنيت على حقيقة مبتورة، وأن ما ظنّه يقيناً لم يكن سوى رواية أحسن أصحابها إخفاء ما نقص منها.
+
+عاد إلى البيت في ساعة مائلة من النهار، حين كانت الشمس توشك أن تنسحب عن واجهات المباني، وتترك على الزجاج صفرةً شاحبة تشبه ضوء الذكريات حين تستيقظ بعد طول إهمال.
+
+وقف أمام الباب برهة.
+
+لم يتغيّر كثيراً منذ آخر مرة رآه فيها. بقي الخشب الداكن على لونه، والمقبض النحاسي في موضعه، والخدش الرفيع قرب القفل شاهداً على حادثة صغيرة نسي أصحابها سببها، ولم ينسَ الباب أثرها. ومع ذلك، أحسّ يونس أنّه يقف أمام عتبة بيت لا يعرفه تمام المعرفة؛ بيت يشبه بيت طفولته، لكنه لم يعد يفتح له ذراعيه كما كان يفعل من قبل.
+
+أدخل المفتاح في القفل وأداره.
+
+انفتح الباب، ولم يستقبله سوى السكون.
+
+كان للبيوت أصواتها التي لا ينتبه إليها ساكنوها: احتكاك النوافذ حين تعبث بها الريح، وتنهيدة الخشب تحت وطأة السنين، وارتطام غصن بزجاج نافذة بعيدة. غير أنّ لهذا البيت صمتاً آخر؛ صمتاً لا تصنعه خلوّ الغرف، بل تصنعه الأشياء التي غاب عنها أصحابها، ثم بقيت في أماكنها كأنها تنتظر عودتهم.
+
+وضع حقيبته قرب المدخل، وأغلق الباب خلفه.
+
+لم ينادِ أباه.
+
+لم يكن يعلم إن كان آدم في المنزل، ولم يكن متيقناً أنه يرغب في العثور عليه. كان يشتاق إليه على نحوٍ لا يحب الاعتراف به، ويضيق به على نحوٍ لا يستطيع إنكاره؛ وكأن المحبة التي بقيت بينهما لم تعد جسراً يعبرانه، بل غدت جرحاً مشتركاً يتجنّب كلٌّ منهما لمسه.
+
+مضى في الممر بطيئاً.
+
+وقعت عيناه على المرآة القديمة، ثم على الطاولة الصغيرة التي لم يتبدّل موضعها، وعلى الرف الذي ازدحمت فوقه كتب لم تُقرأ منذ أعوام. وفي آخر الممر، لمح المزهرية التي كانت أمّه تضع فيها الأغصان البرية التي تقطفها في طريق عودتها.
+
+كانت فارغة.
+
+توقّف أمامها.
+
+حاول أن يستعيد صورة أمّه وهي تملؤها، فلم يجد في ذاكرته إلا حركة مبهمة: يد تمتدّ، وغصن أخضر، وصوت خافت لا يستطيع أن يميّز كلماته. كان يعرف أنّ ليلى كانت تحبّ تلك الأغصان، لكنه لم يعرف أكانت تحبّها لجمالها، أم لأنها كانت تجد في الأشياء التي تنبت بعيداً عن العناية معنىً لا يراه الآخرون.
+
+كان يملك عن أمّه معلومات كثيرة، وذكريات قليلة.
+
+يعرف أنها كانت تضحك، لكنه لا يستطيع دائماً استحضار ضحكتها. ويعرف أنها كانت تناديه باسمه، غير أن نبرة صوتها كانت تتبدّل في مخيّلته كلما حاول استرجاعها. أما وجهها، فقد ظلّ واضحاً في الصور، غامضاً في الذاكرة؛ كأن الزمن أبقى له ملامحها وأخذ منه حضورها.
+
+كان في الرابعة حين ماتت.
+
+ولم يكن في ذلك العمر ما يسمح له بأن يفهم الفقد كما يفهمه الكبار. لم يعرف أن الغياب قد يكون نهائياً، ولا أن الأبواب التي لا تُفتح اليوم قد لا تُفتح أبداً. كل ما بقي له شذرات متناثرة: رائحة ثوب، ودفء كفّ، وطرف وشاح، وصوت امرأة كان يظنّ أنها ستعود كلما طال انتظارها.
+
+ولذلك لم تكن ذاكرته عنها خالصةً له؛ فقد اختلط فيها ما عاشه بما حكاه أبوه، وما سمعه من أقاربه، وما أضافه خياله في السنوات التي حاول فيها أن يمنح أمّه حياةً يستطيع تذكّرها.
+
+وكان يكره أن تكون معرفته بأمّه مستمدّةً من الآخرين.
+
+لم يكن يكره أباه لأنه نسي ليلى، ولا لأنه لم يحبّها، بل لأنه شعر، على امتداد سنواته، أن آدم احتفظ لنفسه بحقّ لم يمنحه لابنه: حقّ تفسير ما حدث، واختيار ما ينبغي أن يُقال، وما يجب أن يبقى طيّ النسيان.
+
+دخل غرفة الجلوس.
+
+كانت الصورة العائلية لا تزال معلّقة على الجدار المقابل. وقف آدم في وسطها، بملامحه الصارمة التي لم تكن الابتسامة تزورها إلا نادراً، ووقفت ليلى إلى جانبه، فيما ظهر يونس بينهما طفلاً صغيراً، تكاد يداه تعجزان عن بلوغ طرفي الصورة.
+
+اقترب منها.
+
+كان يضحك.
+
+تأمّل وجهه الصغير، ثم انتقل ببصره إلى وجه أمّه. لم تكن تنظر إلى العدسة؛ كانت تنظر إليه. أما آدم فكان يواجه الكاميرا بعينين ثابتتين، كأنه لم يكن يريد أن تفوته اللحظة.
+
+ظلّ يونس يتأمل تلك النظرات.
+
+ربما لم يكن في الأمر ما يستحق التأويل؛ فلعلّ المصوّر استوقف ليلى قبل أن تلتفت إليه، ولعلّ آدم لم يكن يفعل سوى ما يفعله الناس حين تُلتقط لهم صورة. غير أن الإنسان، حين يفقد أحداً، لا يعود يرى الصور كما كان يراها من قبل؛ إنه يفتّش في الوجوه عن إشارات لم ينتبه إليها حين كانت الحياة تجري أمامه بلا خوف من نهايتها.
+
+رفع يده نحو الإطار، ثم أنزلها.
+
+تذكّر سؤالاً سأله أباه وهو في العاشرة:
+
+«هل كانت أمّي تعرف أنها ستموت؟»
+
+لم يفهم آدم السؤال أول الأمر، أو لعله فهمه أكثر مما ينبغي.
+
+قال له يومها إن أحداً لا يعرف متى تنتهي حياته، وإن أمّه لم تكن تنوي تركه، وإن ما حدث لم يكن اختياراً منها.
+
+ظلّ يونس يتذكّر الإجابة.
+
+لم تكن كاذبة، لكنه أدرك بعد أعوام أنها لم تكن جواباً عن سؤاله. فقد كان يريد أن يعرف إن كانت أمّه قد شعرت بشيء، وإن كانت قد خافت، وإن كانت قد فكّرت فيه في لحظاتها الأخيرة. أراد أن يعرف إن كان قد مرّ في خاطرها، ولو لمحةً عابرة، قبل أن تنقطع صلته بها إلى الأبد.
+
+أما أبوه، فقد أجابه عن أمر آخر.
+
+وكان ذلك أول ما تعلّمه من آدم: أن المرء يستطيع أن يقول كلاماً صحيحاً، ثم يترك وراءه سؤالاً كاملاً بلا جواب.
+
+في نهاية الممر، كانت ساعة الحائط معلّقة في موضعها القديم.
+
+لم تكن تعمل.
+
+رفع يونس رأسه إليها. توقّف عقرباها عند الدقيقة السابعة عشرة بعد الثامنة، وظلّا هناك منذ زمن لا يذكره على وجه الدقة.
+
+كان قد سأل أباه عنها قبل سنوات، فأجابه آدم بأنها تعطّلت، وأن إصلاحها لا يستحق العناء.
+
+لم يقتنع يونس آنذاك. لم تكن الساعة باهظة الثمن، ولم يكن إصلاحها يتطلب جهداً كبيراً. كان في البيت من يصلح أشياء أعقد منها، ومع ذلك بقيت معلّقة، لا تؤدي وظيفة سوى أن تشير إلى وقت لم يعد موجوداً.
+
+مدّ يده ولمس زجاجها البارد.
+
+لماذا يحتفظ الإنسان بشيء فقد وظيفته؟
+
+أهو وفاء لما كان، أم عجز عن الاعتراف بأن ما كان قد انتهى؟ وهل نُبقي الأشياء في مواضعها لأننا نحبّها، أم لأن تحريكها سيجبرنا على الإقرار بأن أصحابها لن يعودوا؟
+
+ترك الساعة ومضى.
+
+كان يعرف أن بعض الأسئلة لا تبدأ من الأشياء التي نراها، بل من الأشياء التي نخشى أن نراها من خلالها.
+
+وصل إلى غرفة أمّه.
+
+لم يفتحها منذ أشهر.
+
+أدار المقبض، فصدر عن الباب أنين خافت، ثم انفرج ببطء. بدت الغرفة مرتّبة على نحوٍ لا يشبه ترتيب الغرف التي تُستعمل كل يوم؛ كان فيها ذلك النظام الجامد الذي تكتسبه الأشياء حين يكفّ أصحابها عن لمسها، ويواصل الآخرون المحافظة عليها خشية أن يغيّروا شيئاً من ملامح الغياب.
+
+كانت الكتب مصطفّة في أماكنها، والأوراق محفوظة داخل الأدراج، والمكتب الخشبي قائماً تحت النافذة، وفي حافته خدش صغير لم تستطع السنوات محوه.
+
+اقترب منه.
+
+كانت ليلى تكتب هنا.
+
+لم يعرف ما الذي كانت تكتبه في معظم أوقاتها. لم يكن أبوه يعرف، أو هكذا قال له. كانت أمّه تدوّن ملاحظاتها على قصاصات صغيرة، وتضع بعضها بين صفحات الكتب، وبعضها الآخر في دفتر أخضر احتفظت به داخل درج المكتب.
+
+لم يكن الدفتر سراً في طفولته؛ كان يعرف وجوده، لكنه لم يكن يعرف قيمته. تذكّر أنه رآها تكتب فيه ذات مرة، فسألها عمّا تصنع، فأجابته:
+
+«أحاول ألّا أنسى ما قد أفهمه متأخراً.»
+
+لم يفهم عبارتها يومئذ، ولم تسنح له فرصة سؤالها عنها بعد ذلك.
+
+فتح الدرج.
+
+كان الدفتر في مكانه.
+
+أخرجه، ونفض عنه غباراً خفيفاً، ثم جلس على الكرسي المقابل للنافذة.
+
+لم يفتحه في الحال.
+
+كانت في نفسه رهبة لا تشبه رهبة العثور على سرّ؛ بل تشبه الخوف من سماع صوت إنسان تعرف أنه لن يجيبك. فالكتابة لا تحفظ أصحابها كما كانوا، وإنما تحفظ اللحظة التي اختاروا فيها أن يتركوا شيئاً وراءهم. وقد يكتب الإنسان لا لأنه يريد أن يُفهم، بل لأنه لم يعد يطيق أن يحمل وحده ما يعجز عن قوله.
+
+فتح الصفحة الأولى.
+
+لم يجد اسماً ولا تاريخاً. كانت هناك جملة واحدة في أعلى الورقة:
+
+[NOTEBOOK] «أخشى أن يكون الإنسان أقدر على اختراع العذر لنفسه من قدرته على احتمال الحقيقة.»
+
+قرأها مرتين.
+
+ثم قلب الصفحة.
+
+لم يكن الدفتر يوميات منتظمة، بل صفحات متفرقة، تتخللها ملاحظات قصيرة وتأملات ورسائل لم تُرسل. بدا كأن ليلى لم تكن تكتب لتسجّل أيامها، وإنما لتحتفظ بما لم تجد له موضعاً في حديثها مع الآخرين.
+
+قرأ:
+
+[NOTEBOOK] «ليس كل من صمت جباناً، وليس كل من تكلّم شجاعاً. فقد يصمت المرء لأنه يخشى أن يظلم بكلامه، وقد يتكلّم لأنه يريد أن يثبت لنفسه أنه صاحب موقف. غير أن الصمت، حين يتحوّل إلى عادة تحمي مصالحنا، يفقد براءته الأولى.»
+
+توقّف عند العبارة الأخيرة.
+
+كان قد سمع أباه يقول كلاماً قريباً منها، وإن اختلفت عبارته وسياقه. كان آدم يرى أن التسرّع في كشف المعلومات قد يضرّ بأناس لا صلة لهم بالقضية، وأن الحقيقة لا ينبغي أن تُقدّم للناس قبل التحقق منها. أما ليلى فكانت ترى أن تأجيل الحقيقة قد يتحوّل، مع مرور الزمن، إلى وسيلة لدفنها.
+
+لم يكن اختلافهما عابراً.
+
+لم تكن ليلى تجهل قيمة الدليل، ولم يكن آدم يجهل حقّ الناس في المعرفة. كان كلٌّ منهما يرى ما يغفله الآخر، ويخشى ما لا يستطيع الآخر الاعتراف بخشيته منه. ولعلّ أشدّ الخلافات قسوةً تلك التي تنشأ بين شخصين لا يختلفان لأن أحدهما يرى الحق والآخر يرى الباطل، بل لأن كليهما يلمح جانباً من الحق، ويعجز عن التسليم بما يراه الآخر.
+
+قلب يونس صفحة أخرى.
+
+[NOTEBOOK] «أحياناً لا يكذب الإنسان لأنه يريد خداع الآخرين؛ بل لأنه لم يعد يستطيع العيش مع المعنى الحقيقي لما فعل. فيعيد ترتيب الوقائع، ويحذف من ذاكرته ما يزعجه، ويمنح نفسه أسباباً لم تكن حاضرة ساعة القرار. ثم يأتي يوم يروي فيه حكايته بصدق كامل، لأنه لم يعد يعرف أنها لم تعد الحقيقة كاملة.»
+
+شعر يونس أن العبارة تقترب من رجل يعرفه.
+
+لم يعرف من يكون.
+
+أعاد قراءة الصفحة، ثم انتقل إلى التالية.
+
+ظهر اسم آدم للمرة الأولى.
+
+[NOTEBOOK] «آدم لا يثق بسهولة في أحكام الآخرين، وهذا ما يجعلني أثق بعقله أحياناً وأخاف منه أحياناً أخرى. إنه يعرف أن الخطأ قد يدمّر حياة إنسان، ولذلك يتأنّى قبل أن يحكم. لكنني أخشى أن يتحوّل خوفه من الظلم إلى خوف من اتخاذ موقف، وأن يصبح الاحتياط باباً واسعاً يمرّ منه الظلم دون أن نراه.»
+
+أطبق يونس الدفتر قليلاً.
+
+لم يكن معتاداً أن يرى أباه بعين شخص آخر. لقد عرف آدم من خلال صرامته، ودقته في المواعيد، وطريقته في قراءة التقارير، ورفضه أن يترك مسألة بلا دليل. أما أن يراه في كلمات أمّه، وأن يعرف أن ليلى كانت تخشى بعض ما فيه بقدر ما كانت تحترمه، فذلك أمر لم يكن مستعداً له.
+
+عاد إلى القراءة.
+
+وجد في الصفحة التالية كلاماً عن أخيها الأكبر:
+
+[NOTEBOOK] «أخي لا يحتمل أن يراه أحد ضعيفاً. منذ طفولتنا كان يسبقني إلى الخوف، ثم يقف أمامي كأنه لا يخاف. أعرف أنه يحبّني، وأعرف أن قربه مني ليس ادّعاءً. لكن الحب لا يمنح صاحبه حقّ اتخاذ القرارات نيابةً عن الآخرين. أخشى أنه اتخذ قراراً قديماً، ثم قضى أعواماً يحاول أن يقنع نفسه بأنه لم يكن يملك خياراً آخر.»
+
+لم يكن يونس يعرف عن خاله إلا القليل.
+
+كان رجلاً قليل الظهور في البيت، طويل الصمت، لا يطيل الحديث عن الماضي. عرف أنه كان قريباً من أمّه، وأن بينه وبين آدم اختلافاً لا يُذكر أمام الآخرين. وحين كان يسأل عن سبب ذلك، كانت الإجابات تأتي مقتضبة، كأن الأسرة أبرمت، من غير اتفاق معلن، عهداً بألّا تُفتح بعض الأبواب.
+
+قلب الصفحة.
+
+[NOTEBOOK] «هناك شخص يعرف ما حدث أكثر مما ينبغي. كان صديقاً له منذ الطفولة، وأقرب الناس إليه في الأسئلة التي لم يكن يستطيع أن يطرحها على غيره. لا أعرف إن كان ما يزال يؤمن بما كان يؤمن به، لكنني أعرف أن أخي لم يخرج من تلك الحكاية كما دخلها. ثمة قرار لا يزال يطارده، وإن كان يسمّيه اليوم ضرورة.»
+
+لم تكتب اسماً.
+
+ولم تشرح ما الذي حدث.
+
+لكن يونس أحسّ أن الدفتر لم يعد أثراً من حياة أمّه فحسب؛ لقد صار نافذة تطلّ على حياة أخرى لم يعرفها، وعلى أشخاص عاشوا في العالم نفسه الذي عاش فيه، لكنهم ظلّوا بعيدين عنه وراء ستار من الصمت.
+
+انتقل إلى الصفحة التالية، فوجد كتابة أطول:
+
+[NOTEBOOK_MULTI] «أفكر أحياناً في معنى أن يعرف الإنسان الحقيقة. هل المعرفة حقّ مطلق، أم أن لها حدوداً تفرضها مسؤولية الإنسان عن الآخرين؟ لا أجد جواباً سهلاً. لقد أخطأت مرةً وأنا أظن أنني أفعل الصواب، وألحقت بإنسان أذى لم أكن أقصده. ومنذ ذلك الحين لم أعد أطمئن إلى النيات الطيبة كما كنت؛ فالنية لا تمحو الأثر، والندم لا يعيد إلى الآخرين ما انتزعته قراراتنا منهم.
+||
+ومع ذلك، لا أستطيع أن أقبل أن يكون الصمت حلاً دائماً. من حق الإنسان أن يعرف ما يتصل بحياته، حتى لو كانت المعرفة موجعة. لكن من حقه أيضاً ألّا نستخدم الحقيقة سلاحاً ننتقم به من أنفسنا أو من الآخرين.
+||
+ربما لا تكمن المشكلة في أن نعرف الحقيقة، بل في أن نعرف ما الذي نريد فعله بها حين نعرفها.»
+
+ظلّ يونس ينظر إلى الصفحة.
+
+كانت أمّه قد أخطأت.
+
+بدت له الفكرة غريبة، لا لأنها مستحيلة، بل لأنه اعتاد أن يضعها في موضع لا تبلغه عيوب البشر. لم يكن يريد أن يتخيّلها معصومةً من الخطأ، لكنه لم يكن قد عرفها من قبل إلا في صورة المرأة التي فقدها، والمرأة التي أحبّته، والمرأة التي تحدّث عنها الآخرون بحزن واحترام.
+
+أما الآن، فقد وجدها إنسانةً تحاسب نفسها، وتخشى أن تكون قد ظلمت، ولا تمنح نيتها الطيبة حصانةً من نتائج فعلها.
+
+أدرك، على نحوٍ مباغت، أن أمّه لم تكن أقلّ قرباً منه لأنها أخطأت؛ بل لعلّ إنسانيتها هي التي جعلت غيابها أشدّ إيلاماً.
+
+أغلق الدفتر.
+
+ثم لمح ورقة صغيرة مطوية بين الغلاف والصفحة الأخيرة.
+
+أخرجها.
+
+كان خطّ ليلى نفسه، لكن الحبر بدا أغمق من بقية الصفحات، كأنها كتبتها في وقت أقرب إلى نهاية الدفتر.
+
+قرأ:
+
+[NOTE] «إذا عجزت عن فهم ما حدث، فلا تبدأ بمن تسهل إدانته؛ ابدأ بمن تخشى أن تظلمه.»
+
+لم يعرف لماذا أحسّ أن العبارة تخاطبه.
+
+أعاد الورقة إلى مكانها، لكنه لم يغلق الدفتر.
+
+كان صوت المفتاح في الباب كافياً ليعرف أن أباه قد عاد.
+
+لم يتحرّك يونس.
+
+سمع خطوات آدم في الممر، ثم توقّفت قرب غرفة الجلوس. لم ينادِ عليه الرجل، ولم يسأل عمّن دخل البيت؛ فقد كان يعلم أن ابنه سيعود في ذلك اليوم، وإن لم يتفقا على ساعة محددة.
+
+ظهر آدم عند باب الغرفة.
+
+كانت السنوات قد تركت أثرها عليه. غزا الشيب جانبي رأسه، وازدادت الخطوط المحيطة بعينيه عمقاً، غير أن قامته بقيت مستقيمة، وحركته محسوبة، ونظرته تحمل ذلك الانتباه الذي جعل منه محققاً بارعاً؛ نظرة لا تكتفي برؤية الأشياء، بل تبحث عمّا قد تخفيه.
+
+وقعت عيناه على الدفتر.
+
+ثم انتقلتا إلى وجه ابنه.
+
+قال:
+
+«وجدته.»
+
+لم تكن سؤالاً.
+
+أجابه يونس:
+
+«كان في مكانه.»
+
+دخل آدم الغرفة، لكنه لم يقترب من المكتب.
+
+«كان ينبغي أن تخبرني قبل أن تفتح الأدراج.»
+
+رفع يونس عينيه إليه.
+
+«إنها غرفة أمّي.»
+
+لم يتغيّر وجه آدم كثيراً، غير أن شيئاً في عينيه انغلق.
+
+قال بهدوء:
+
+«أعلم.»
+
+«لا يبدو أنك تعلم.»
+
+سكت آدم.
+
+كان يونس ينتظر اعتراضاً أو توبيخاً، لكنه لم يفعل. وتلك إحدى الأمور التي كانت تزيد ضيقه: أن أباه لا يمنحه دائماً فرصة واضحة للخصام؛ يختار الصمت حين يتوقع منه الغضب، ويتكلم حين يكون الصمت أشدّ إيلاماً.
+
+أشار آدم إلى الدفتر.
+
+«ماذا قرأت؟»
+
+«أشياء كثيرة.»
+
+«مثل ماذا؟»
+
+«مثل أن أمّي كانت تعرف أن الإنسان قد يكذب على نفسه، حتى يصدّق كذبته.»
+
+نظر آدم إليه طويلاً.
+
+«هذا صحيح.»
+
+«ومثل أنها كانت ترى أن الصمت قد يصبح مشاركةً في الظلم.»
+
+«كانت تؤمن بذلك.»
+
+«وأنت؟»
+
+خلع آدم معطفه ووضعه على ظهر الكرسي القريب.
+
+«ليس كل صمت سواء.»
+
+ارتسمت على شفتي يونس ابتسامة عابرة لم تبلغ عينيه.
+
+«لا بدّ أن للأمر عندك استثناءً.»
+
+«لأن الأحكام المطلقة لا تصلح لكل الوقائع.»
+
+«وهل تصلح الأجوبة الناقصة؟»
+
+لم يجب آدم.
+
+كانت بينهما مسافة لا تُقاس بطول الغرفة؛ مسافة صنعتها أعوام من الأسئلة التي لم تُطرح، والأجوبة التي لم تكفِ، والذكريات التي احتفظ كلٌّ منهما بنسخته الخاصة منها.
+
+قال يونس:
+
+«وجدت كلاماً عن خالي.»
+
+تغيّر وجه آدم تغيراً طفيفاً.
+
+«ماذا قالت؟»
+
+«قالت إنه اتخذ قراراً قديماً، وظلّ يقنع نفسه بأنه لم يكن يملك خياراً آخر.»
+
+«كانت تعلم أن أخاها مرّ بظروف عسيرة.»
+
+«أيّ ظروف؟»
+
+«ذلك شأن قديم.»
+
+«كل شيء عندك قديم.»
+
+«ليس كل ما مضى ينبغي أن يُفتح من جديد.»
+
+أطبق يونس الدفتر بيده.
+
+«ومن يقرّر ذلك؟»
+
+«من يعرف ما قد يترتب عليه.»
+
+لم يردّ آدم.
+
+اقترب يونس خطوة.
+
+«أريد أن أسألك سؤالاً، وأريد منك أن تجيبني من غير أن تحوّله إلى موعظة.»
+
+«اسأل.»
+
+«هل أخفيت عنّي شيئاً يتعلّق بأمّي؟»
+
+لم يكن صوته عالياً، ولم يكن في نبرته صراخ. كان فيه رجاء قديم يحاول ألّا يظهر في صورة رجاء، وعتاب طال انتظاره حتى كاد يفقد قدرته على أن يكون عتاباً.
+
+نظر آدم إلى ابنه، ثم إلى الدفتر.
+
+«لم أخبرك بكل شيء.»
+
+لم يتوقع يونس هذه الإجابة.
+
+كان ينتظر نفياً أو دفاعاً أو جملةً من تلك الجمل التي تنتهي عندها الأسئلة قبل أن تبدأ. أما الاعتراف، ولو كان ناقصاً، فقد باغته.
+
+قال:
+
+«لماذا؟»
+
+تنفّس آدم ببطء.
+
+«لأنك كنت صغيراً.»
+
+«وما زلت صغيراً في نظرك؟»
+
+«لا.»
+
+«إذن لماذا؟»
+
+أطرق آدم لحظة.
+
+«لأن بعض ما حدث لم أكن أملك دليلاً كافياً عليه، وبعضه الآخر لم أكن أعرف كيف أقوله لك.»
+
+«ألم تكن تعرف كيف تقوله، أم لم تكن تريد قوله؟»
+
+رفع آدم عينيه إليه.
+
+كان السؤال بسيطاً، لكنه لم يكن هيّناً.
+
+قال بعد صمت:
+
+«ربما الأمران معاً.»
+
+تراجع يونس قليلاً، كأن الإجابة آلمته أكثر مما كان سيؤلمه إنكار صريح.
+
+«على الأقل اعترفت.»
+
+«لا تظن أن الاعتراف وحده يحلّ المسألة.»
+
+«لم أطلب منك أن تحلّها. طلبت منك أن تكون أبي.»
+
+لم يتحرّك آدم.
+
+في تلك اللحظة بدا كأنه يريد أن يقول شيئاً، لكن الكلمات لم تسعفه. كان يعرف كيف يستجوب رجلاً يراوغ، وكيف يواجه مسؤولاً يتستّر خلف منصبه، وكيف يقرأ التناقض في شهادة مكتوبة. لكنه لم يعرف كيف يجيب ابنه حين يطلب منه شيئاً لا تستطيع الأدلة إثباته: أن يكون قريباً.
+
+قال أخيراً:
+
+«أنا أبوك يا يونس.»
+
+أجابه ابنه:
+
+«أعرف. لكنني لا أشعر بذلك دائماً.»
+
+كانت الجملة أشدّ مما أراد لها أن تكون.
+
+ندم عليها في اللحظة نفسها، لكنه لم يسحبها.
+
+رأى في وجه أبيه ألماً لم يحاول الرجل إخفاءه سريعاً. ثم تراجع ذلك الألم وراء ملامحه المعتادة، وعاد آدم إلى صمته المألوف.
+
+قال:
+
+«أنت لا تعرف ما مررت به بعد وفاة أمك.»
+
+«وأنت لا تعرف ما مررت به أنا.»
+
+«كنت أحاول أن أحميك.»
+
+«ممّ؟ من الحقيقة؟ أم من حقّي في معرفتها؟»
+
+«من أشياء لم تكن قادراً على احتمالها.»
+
+«ومن قال لك إنك كنت قادراً على احتمالها نيابةً عنّي؟»
+
+ساد الصمت.
+
+لم يكن لدى آدم جواب جاهز. وللمرة الأولى منذ زمن طويل، شعر أن الكلمات التي اعتاد أن يحتمي بها لم تعد قادرة على الوقوف بينه وبين ابنه.
+
+جلس على الكرسي.
+
+«كنت في الرابعة حين ماتت أمك. لم تكن تفهم ما يحدث، ولم أكن أستطيع أن أضع أمامك كل ما لم أفهمه أنا.»
+
+قال يونس:
+
+«أعرف أنني كنت صغيراً.»
+
+«أنت تعرف عمرك يومها، لكنك لا تعرف كيف كان البيت بعد ذلك. لا تعرف كيف كنت تسأل عنها، ولا كيف كنت تترك لها موضعاً على المائدة. كنت أعود من عملي فأجدك تنتظر عند الباب، لأنك تظن أنها قد تعود معي.»
+
+خفض يونس نظره.
+
+لم يكن يتذكّر ذلك.
+
+أو لعلّه يتذكّر شيئاً يشبهه: باباً، وضوءاً أصفر، وصوت خطوات، وامرأةً لم يعد وجهها واضحاً.
+
+تابع آدم:
+
+«كنت أسأل نفسي كل يوم ماذا أقول لك، وكيف أقوله، ومتى أتوقف عن الإجابة. لم أكن أعلم إن كان عليّ أن أخبرك بما أعرفه، أم أن أترك لك فرصةً لتنمو بعيداً عن ذلك كلّه.»
+
+رفع يونس رأسه.
+
+«لكنّك لم تتركني بعيداً. لقد جعلتني أعيش داخل جواب واحد.»
+
+نظر آدم إلى يديه.
+
+لم يجد ما ينفي به قوله.
+
+لم يكن يظن أنه حوّل موت ليلى إلى رواية مغلقة، لكنه أدرك الآن أن امتناعه عن فتح الماضي أمام ابنه جعل الحادثة حاضرةً في كل ما لم يُقَل. لقد أراد أن يمنح يونس حياةً لا تحكمها المأساة، ولم ينتبه إلى أن الصمت قد يجعل المأساة حاكمةً على حياته من حيث لا يشعر.
+
+قال:
+
+«لم أرد أن تكون حياتك امتداداً لما حدث لها.»
+
+أجابه يونس:
+
+«لكنها صارت كذلك، حتى من غير أن تتكلّم.»
+
+ظلّ آدم جالساً، فيما عاد يونس إلى تقليب الدفتر.
+
+كان يشعر أن الحديث لم ينتهِ، لكنه لم يعد يعرف كيف يواصله. ثمة أسئلة كثيرة، غير أن بعضها فقد صيغته حين صار قريباً من الإجابة.
+
+توقف عند العبارة التي وجدها في الصفحات الأخيرة.
+
+قال:
+
+«هل تعرف من تقصد أمّي بالشخص الذي كان يعرف أكثر مما ينبغي؟»
+
+لم يجب آدم فوراً.
+
+«أيّ شخص؟»
+
+قرأ يونس بصوت مسموع:
+
+«هناك شخص يعرف ما حدث أكثر مما ينبغي. كان صديقاً له منذ الطفولة، وأقرب الناس إليه في الأسئلة التي لم يكن يستطيع أن يطرحها على غيره.»
+
+رفع آدم رأسه.
+
+هذه المرة لم يستطع إخفاء أثر المفاجأة.
+
+«أين وجدت هذا؟»
+
+«في الدفتر.»
+
+«هل وجدت شيئاً آخر؟»
+
+«لا أدري. لم أقرأه كلّه.»
+
+مدّ آدم يده نحو الدفتر، ثم توقف قبل أن يلمسه.
+
+«دعني أراه.»
+
+لم يناوله يونس الدفتر.
+
+«لماذا؟»
+
+«أريد أن أتحقق من أمر.»
+
+«هذا ما تقوله دائماً.»
+
+«يونس.»
+
+«لا تنادني بهذه الطريقة كلما أردت إغلاق حديث.»
+
+سحب آدم يده.
+
+لم يكن الغضب ما يشعر به، بل خوفٌ من أن يكون الدفتر قد فتح باباً لا يستطيع إغلاقه، وخوف آخر من أن يكون ابنه قد بلغ شيئاً لم يكن آدم مستعداً لمواجهته.
+
+قال:
+
+«هناك أمور تجهل خلفيتها.»
+
+«إذن أخبرني بخلفيتها.»
+
+«ليس الآن.»
+
+«متى؟ بعد ثمانية عشر عاماً أخرى؟»
+
+نهض آدم.
+
+«أنت لا تفهم أن البحث عن الحقيقة مسؤولية، وليس مجرد رغبة.»
+
+أجابه يونس:
+
+«وأنت لا تفهم أن إخفاءها مسؤولية أيضاً.»
+
+نظر كلٌّ منهما إلى الآخر.
+
+كان آدم يعرف أن ابنه لا يملك من المعلومات ما يكفي للحكم، لكنه لم يستطع أن يتجاهل أن بعض ما قاله كان صحيحاً. وكان يونس يعرف أن أباه ليس رجلاً يسهل اتهامه، وأنه لم يكن طوال حياته يسعى إلى مصلحة نفسه، لكنه لم يعد قادراً على اعتبار النزاهة سبباً كافياً لتبرير الصمت.
+
+قال آدم:
+
+«لا تجعل ألمك دليلاً.»
+
+فأجابه يونس:
+
+«ولا تجعل خوفك حكمة.»
+
+لم يقل آدم شيئاً.
+
+كانت العبارة قصيرة، لكنها أصابت موضعاً لم يكن يونس يعرف أنه موجود.
+
+بعد أن غادر آدم الغرفة، بقي يونس وحده.
+
+لم ينتصر في النقاش، ولم يحصل على جواب. لكنه حصل على ما لم يكن يتوقعه: تأكّد أن أباه يعرف أكثر مما يقول.
+
+وكان ذلك كافياً ليفتح في داخله باباً جديداً، من غير أن يمنحه القدرة على معرفة ما ينتظره خلفه.
+
+جلس أمام المكتب، وأعاد فتح الدفتر.
+
+هذه المرة لم يقرأ صفحاته بترتيبها. أخذ يقلبها بحثاً عن أسماء أو تواريخ أو إشارات إلى الواقعة التي تحدّثت عنها أمّه. لم يجد ما يريد، لكنه عثر على قصاصة أخرى قرب نهاية الدفتر.
+
+كان عليها تاريخ قديم واسم مؤسسة حكومية، ثم جملة قصيرة:
+
+[NOTE] «لا يمكن فهم القرار من نتيجته وحدها؛ ينبغي أن نعرف ما الذي كان يعرفه صاحبه ساعة اتّخاذه.»
+
+قرأها ببطء.
+
+لم يكن يعلم إن كانت تتعلق بخاله، أم بصديقه، أم بقضية أخرى لم تصل إليه بعد.
+
+لكن أمراً واحداً بدأ يتضح له: لم تكن أمّه منشغلة بخلاف عائلي فحسب. كانت تحاول أن تفهم واقعةً ظلّت آثارها قائمة، وأن تميّز بين ما حدث فعلاً وما قرّر الآخرون أن يقولوا إنه حدث.
+
+أعاد القصاصة إلى مكانها.
+
+ثم نظر إلى الصورة العائلية من خلال الباب المفتوح.
+
+كان في الصورة صغيراً، محاطاً بوالديه، لا يعرف أن تلك اللحظة ستغدو يوماً دليلاً يفتّش من خلاله عن شيء لم يعد موجوداً.
+
+تساءل إن كانت أمّه قد عرفت أن الأشياء التي تتركها وراءها قد تصبح، يوماً ما، أشدّ حضوراً من أصحابها.
+
+وتساءل إن كان أبوه قد نظر إلى الصورة يوماً بالطريقة نفسها.
+
+في طرف آخر من المدينة، كان رجل يستيقظ في تلك الساعة.
+
+لم يكن يعلم أن دفتر ليلى قد فُتح بعد أعوام طويلة، ولم يكن يعلم أن اسماً ظلّ يتجنب استحضاره قد عاد إلى ذاكرة شخص لم يلتقه منذ طفولته.
+
+كان جالساً أمام نافذة مغلقة، وعلى الطاولة كتاب قديم لم يعد يقرؤه بانتظام. لم يكن قد هجر أفكاره السابقة تماماً، لكنه لم يعد قادراً على الدفاع عنها باليقين الذي كان يملأه في شبابه.
+
+أمضى أعواماً يسأل نفسه إن كان الإنسان مسؤولاً عن النتائج التي لم يقصدها، أم عن القرارات التي اتخذها وهو يجهل ما ستؤول إليه. وكلما ظن أنه اقترب من جواب، ظهرت له ذكرى تنقض ما بناه.
+
+لم يفقد قدرته على الإيمان، لكنه فقد بساطة الأسئلة التي كان يظن أن الإيمان سيجيب عنها.
+
+وكان أشدّ ما يؤلمه أنه لم يعد يعرف إن كان قد خسر يقينه لأنه رأى من الحقيقة ما لم يكن يحتمل، أم لأنه لم يحتمل أن يرى نفسه في موضع من أخطأ.
+
+أغلق الكتاب.
+
+لم يكن يعرف أن الماضي بدأ يتحرك من جديد.
+
+أما في البيت القديم، فقد ظلّ يونس أمام دفتر أمّه، وظلّ آدم في الغرفة المجاورة واقفاً أمام الصورة العائلية.
+
+مدّ آدم يده إلى الإطار وعدّله بعدما مال عن موضعه.
+
+كانت حركة صغيرة، لا يراها أحد.
+
+لكنه ظلّ واقفاً أمام الصورة وقتاً أطول مما يلزم.
+
+لم يكن يونس يعلم أن أباه يرى فيها شيئاً مختلفاً؛ لم يكن يرى عائلةً اجتمعت في لحظة سعيدة فحسب، بل كان يرى اللحظة التي ظنّ فيها أن بمقدوره حماية الجميع، وأن ما يحسن المرء تدبيره لا بدّ أن ينجو من الفوضى.
+
+ولم يكن آدم يعلم أن ابنه بدأ يشكّ في أن الحماية نفسها قد تكون جزءاً من المشكلة.
+
+في ذلك البيت، لم يكن أحد يكذب بالطريقة نفسها التي يكذب بها الآخرون. كان لكلٍّ منهما خوفه، ولكلّ خوف حجته، ولكلّ حجة جانبٌ من الحقيقة وجانبٌ آخر يخفيه صاحبه حتى عن نفسه.
+
+وكانت ليلى، الغائبة عن الغرف كلّها، أكثرهم حضوراً.
+
+لم تترك لابنها جواباً، ولم تترك لزوجها حكماً نهائياً. تركت أسئلة متفرقة، وأسماء ناقصة، واعترافات لا تكتمل إلا إذا امتلك أصحابها شجاعة النظر إلى ما فعلوه، لا إلى ما يروونه عن أنفسهم.
+
+أما الساعة المعلّقة في الممر، فظلّت تشير إلى الدقيقة السابعة عشرة بعد الثامنة.
+
+لم يكن الزمن قد توقّف حقاً؛ فالسنون مضت، والوجوه تبدّلت، والأشياء شاخت في مواضعها. لكن بعض الناس ظلّوا يعيشون في اللحظة التي عجزوا فيها عن فهم ما حدث، كأنهم لم يغادروا ذلك اليوم قط، وإن ابتعدت بهم الأعوام عن مكانه.
+
+وهكذا لم يعد الماضي إلى البيت في هيئة ذكرى، بل في هيئة مسؤولية؛ مسؤولية أن يعرفوا ما جرى، وأن يكتشفوا، قبل أن يفوت الأوان، ما الذي صنعوه هم بالحقيقة حين كانت بين أيديهم.`;
+
+    const CHAPTER_2_RAW = `طال الليل في غرفة ليلى حتى صار لهواء الغرفة طعم النحاس القديم.
+
+ساعتان أو نيّف، ويونس مكبّ على المكتب الخشبي لا يقع ضوء المصباح النحاسي إلا على كفّيه وبياض الورق، بينما ينكسر ظلّ كتفيه على زجاج النافذة المعتم كأنّ غريباً يقف في الخارج ويقرأ معه من غير أن يُسمع له نَفَس. كان يقلّب صفحات الدفتر الأخضر بأصابع علقت بها غبرة دقيقة تشبه الرماد الذي يلبث في الموقد بعد انطفاء الجمر بأيام.
+
+في النصف الثاني من الدفتر، تبدّل خطّ أمه.
+
+ذهبت تلك الاستقامة الهادئة التي رآها في الصفحات الأولى، وضاق ما بين السطور، ومالت الحروف ميل من يكتب على عجل أو يُصغي وهو يكتب إلى وقع أقدام في الممرّ. وفي غير موضع، شطبت ليلى أسطراً كاملة بجرّة غليظة غار معها سنّ القلم في لحم الورقة حتى كاد يخرقها.
+
+توقّف يونس عند صفحة بلا تاريخ، في أعلاها دائرة شاحبة من أثر قطرة جفّت منذ دهر فتفشّى تحتها المِداد:
+
+[NOTEBOOK] «فزع يونس الليلة من نومه بلا وجع، فجلستُ عند رأسه أقرأ عليه المعوّذتين وأمسح على صدره حتى سكن وجيفه وغفا. فلمّا استوثقتُ من نومه، ظللتُ أنظر إلى كفّيه الصغيرتين المفتوحتين على الوسادة، فأخذتني رِعدة لم أذق مثلها قطّ. ما خفتُ عليه من اليُتم؛ فاليُتم قَدَر يتكفّل الله بجبره. إنّما خفتُ أن يشبّ في دارٍ يُتّقى فيها السؤال كما يُتّقى الحرام، ويُورَّث فيها السكوت كما تُورَّث الجدران.»
+
+[NOTEBOOK] «قضى الله في كتابه ألّا تزر وازرة وزر أخرى، فما بال الناس يأبون إلا أن يضعوا على أعناق أبنائهم ما عجزوا هم عن الاستغفار منه؟ من كتم شهادة ليدرأ عن نفسه أذىً، فذاك جُبن يُعرف بوجهه ويُعاب؛ أمّا أن يلبس الجبن ثوب الورع، ويُسمّى الخوف ستراً وحفظاً للبيوت، فذاك التلبيس الذي يأكل القلب في صمت ولا يُبقي فيه موضعاً لصدق.»
+
+وضع يونس راحته على الصفحة كأنّه يلتمس فيها دفء كفّ لا يعرف منها إلا الظنّ. لم تكن هذه حِكماً تُلقى على ورق صامت؛ كانت أنفاس امرأة جالسة في جوف الليل عند سرير طفل في الرابعة، تَزِن بيدٍ خوفها عليه، وبيدٍ أخرى إثماً يزحف نحو بيتها من غير أن يطرق الباب.
+
+قلب الورقة، فوجد أسطراً أشدّ اضطراباً:
+
+[NOTEBOOK] «لقيتُ أخي هارون اليوم. لم يغضب كما حسبتُ، بل خفض بصره عنّي كما يخفض المَديون عينيه إذا فاجأه غريمه في الطريق. سألني وصوته يتقلّب بين الشفقة والوعيد: وما يُغني عنكِ أن تحرّكي الرماد عمّا تحته؟ قلتُ له: ما خمدت النار يا هارون، وإنّما أنت الذي أطبقتَ جفنيك حتى استرحتَ إلى الظلمة. فلمّا فارقته، تذكّرتُ كيف كان يقبض على يدي في الصغر كلّما عبرنا زقاقاً موحشاً، فأبكاني أنّه لم يَعُد يدري أيّنا يمشي في العتمة اليوم.»
+
+مدّ يونس إبهامه ليقلب الصفحة التالية، فتعثّر طرف إصبعه عند الكعب بفراغ غريب.
+
+أمال الدفتر تحت المصباح، فإذا بثلاث ورقات متواليات قد جُزّت من أصل السلك جَزّاً مستقيماً، ناعم الحافّة؛ لا تشريم فيه ولا أثر ليد مرتجفة.
+
+تلبّثت أنامله فوق ذلك الحَزّ الدقيق.
+
+لو كانت ليلى قد ندمت على ما خطّت فانتزعته في فورة جزع، لترك الورق أسناناً مبعثرة تشهد على عجلتها. أمّا هذا القطع المستوي البارد، ففعل شفرة هادئة، ويدٍ تعرف أين تضع حدّها، وتعرف ما الذي ينبغي أن يغيب وما الذي لا يضرّ بقاؤه.
+
+رفع عينيه إلى السطر الأول من الصفحة التي تلت موضع القطع مباشرة.
+
+بقي هناك ذيل جملة انقطع صدرها مع الورقات الثلاث، كأنّ القاطع لم يفطن إلى أنّ الكلام جاوز الورقة الثالثة إلى أختها:
+
+[NOTEBOOK] «...فإن أطبَقْنا أفواهنا اليوم على هذا، فمن يردّ عنّي وعن يونس إذا التفتوا إلينا غداً؟»
+
+وتحت ذلك السطر بياض طويل، ثم دعاء مقتضب بحبر أشدّ سواداً، هو الحبر نفسه الذي كُتبت به القصاصتان في آخر الدفتر:
+
+[NOTEBOOK] «اللهمّ إن كنتُ جاوزتُ في الظنّ فاغفر لي، وإن كان البلاء أدنى ممّا أرى فلا تَكِل ولدي إلى ظنون الخلق ولا إلى حيلتي.»
+
+أطبق يونس الدفتر على مهل.
+
+لم تدمع عيناه، ولم يضق صدره بالأسى كما توقّع. بل سرى في جوفه سكون بارد غريب، يشبه سكون الصيّاد حين يقع بصره أخيراً على أثر خطوة فوق التراب.
+
+ومن قعر ذلك السكون، انبعث في نفسه صوت لم يأته من خارج الجدران؛ صوت صُنع من ثمانية عشر عاماً من الصغر في حضرة أبٍ لا تزلّ له كلمة:
+
+[INNER_VOICE] ارفع وجهك إلى الزجاج يا يونس، وانظر في عينيك. أذاك وجه ابنٍ يبكي على أمه؟
+
+شدّ أصابعه على حافّة المكتب، فلم ينكسر الصوت؛ بل دنا منه حتى صار كهمس يخرج من بين أضلاعه:
+
+[INNER_VOICE] ليلى رحلت وأنت لا تبلغ ركبتيها؛ لم يبقَ لك منها إلا ثوب بلا جسد، وصوت تستعيره من خيالك كلّما احتجتَ إلى عذر. أمّا آدم، فقد وقف فوق رأسك دهراً يزن كلامك بميزان المحقّقين، ويُقفل عليك الأبواب بهدوء من لا تُردّ له حجّة. فاصدق نفسك مرّة واحدة وأنت وحدك في هذه العتمة: أتطلب الليلة حقّ ليلى... أم يَسرّك في خفيّ صدرك أنّ الحصن الذي أذلّك بثباته قد بان فيه أوّل شقّ؟
+
+رفع يونس رأسه وحدّق في الظلّ المائل خلف المصباح.
+
+[INNER_VOICE] وماذا لو انكشف الأمر فرأيتَ أباك مكسوراً، عاجزاً عن الجواب؟ أستحزن له حقّاً... أم ستتنفّس ملء صدرك أخيراً لأنّك لم تعُد أصغر منه؟
+
+لم يدفع الكرسي بعنف، ولم ينتفض. بل نهض ببطء شديد وهو يدرك شيئاً مُهيناً لا يجرؤ على الاعتراف به في دعاء: أنّ شطر تلك التهمة كان حقّاً. كان يريد الحقيقة لأمه، نعم؛ غير أنّ شيئاً عَكِراً في صدره كان يشتهي أن يرى آدم يتلعثم.
+
+دسّ القصاصتين في جيب قميصه، وفتح الباب على مهل وخرج إلى الممرّ.
+
+[DIVIDER]
+
+كان الغبش الأول يصبغ النوافذ بزرقة باردة، وصوت مؤذّن بعيد ينساب نحيلاً في هواء الفجر عبر شقوق الخشب.
+
+مشى يونس حافياً نحو المطبخ يطلب جرعة ماء، حتى حاذى ساعة الحائط المعلّقة.
+
+السابعة عشرة بعد الثامنة.
+
+وقف قبالتها لحظة، ثم مدّ يديه بلا تردّد وأنزلها عن مسمارها. تهاوت من خلفها ذرّات تراب يابس، وانكشف على الجدار مستطيل أفتح لوناً ممّا حوله، عارياً كأثر جرح قديم نُزع عنه ضماده.
+
+قلب الساعة وأزاح غطاءها الخلفي.
+
+لم يكن في تروسها كسر ولا صدأ؛ كان موضع البطارية فارغاً، نظيفاً، منزوعاً عن عمد.
+
+«ما تعطّلت قطّ.»
+
+خرجت العبارة خافتة، لم يدرِ أقالها لنفسه أم للرجل الذي وقف لتوّه عند باب غرفة الجلوس.
+
+التفت يونس.
+
+كان آدم قائماً هناك في ثوب صلاته، وسبحته لا تزال ملتفّة على أصابع يُمناه، وخلفه سجادته مبسوطة نحو القبلة في عتمة الغرفة. بدا عليه أنّه لم يذق نوماً؛ تحت عينيه كُدرة سهر طويل، وفي كتفيه ميل خفيف لم يره يونس قطّ في ضوء النهار.
+
+وقعت عين آدم على الساعة المفتوحة في يد ابنه، ثم على المستطيل العاري في الجدار.
+
+مضت ثوانٍ لم ينطق فيها، وتعرّى وجهه من تلك الصرامة التي يلبسها أمام الناس. امتدّت يده اليسرى بلا وعي فقبضت على عضادة الباب.
+
+قال بصوت مبحوح:
+
+«ردّها مكانها يا يونس.»
+
+لم يتحرّك يونس، ولم يغلق ظهر الساعة.
+
+«قلتَ لي وأنا في العاشرة إنّها تعطّلت، وإنّ إصلاحها لا يستحقّ العناء. أنتَ أوقفتَها يا أبي.»
+
+خفض آدم بصره إلى العقربين الجامدين. لم يحاول أن يُجمّل كلامه ولا أن يستعير حكمة:
+
+«هي الساعة التي فتحتُ فيها ذلك الباب... فوجدتُ البيت غارقاً في السكوت، ووجدتُك قاعداً وحدك في الممرّ لا تبكي ولا تنطق، كأنّ شيئاً لم يقع.»
+
+مرّت الجملة في أذن يونس، فإذا بردٌ خاطف ينزل على كتفيه، وانحبس نَفَسه لثانية واحدة بلا سبب يفهمه؛ أحسّ كأنّ صوت الممرّ ابتعد عنه فجأة خطوتين، ثم عاد كما كان. وضع الساعة على الطاولة الصغيرة بيد ثابتة أخفى بها تلك الهزّة، واستدار إلى أبيه بكامل جسده.
+
+«أوقفتَ الساعة... وماذا عن الدفتر؟»
+
+عقد آدم حاجبيه ببطء.
+
+«أيّ شيء في الدفتر؟»
+
+«ثلاث ورقات قُطعت من آخره بشفرة مستوية. لم يبقَ منها إلا ذيل سطر واحد: فإن أطبقنا أفواهنا اليوم على هذا، فمن يردّ عنّي وعن يونس إذا التفتوا إلينا غداً؟»
+
+لم يتراجع آدم، ولم يحتمِ بصمته المعتاد.
+
+بدت على وجهه دهشة صافية انقلبت في لمحة إلى شحوب بارد لا يستطيع كاذب أن يصطنعه. خطا خطوتين سريعتين نحو ابنه، فانسلت السبحة من بين أصابعه وسقطت على البلاط بصوت حادّ متفرّق:
+
+«ثلاث ورقات؟ أمتأكّد أنّها مقطوعة وليست ممزّقة بيدها؟»
+
+«مقطوعة بشفرة. كأنّ من أخذها لم يكن على عجل.»
+
+حدّق آدم في وجه ابنه، ثم التفت التفاتة سريعة نحو باب غرفة ليلى الموارب في آخر الممرّ، وهمس كمن يكلّم نفسه:
+
+«واللهِ ما فتحتُ ذلك الدفتر منذ ماتت... ما فتحتُه مرّة واحدة.»
+
+سكت يونس مبهوتاً، وهو يرى أمامه للمرّة الأولى رجلاً لا يُخفي جريمة، بل حارساً اكتشف بعد ثمانية عشر عاماً أنّ الباب الذي أفنى عمره عنده لم يكن مقفلاً كما ظنّ.
+
+أخرج يونس القصاصة التي تحمل التاريخ القديم واسم الدائرة الحكومية، ومدّها بينهما من غير أن يسلّمها له.
+
+ما إن وقع بصر آدم على السطر الأول حتى أخذ نفساً قصيراً حادّاً، وتراجع نصف خطوة.
+
+«أين كانت هذه؟»
+
+«في آخر الدفتر. يبدو أنّ الشفرة لم تبلغها.»
+
+ارتجفت شفة آدم السفلى، ثم انفلت صوته متكسّراً، بلا وقار ولا ترتيب:
+
+«اسمعني يا يونس! اترك عتاب السنين كلّه الآن... اترك كلّ شيء! أنتَ تحسب أنّي يوم أغلقتُ ملفّاتي كنتُ أُخفي تقصيراً أو أُداري موظفاً سرق؟ أنا كنتُ أقف على عتبة أسماءٍ لا يجرؤ قاضٍ في هذه البلدة على نُطقها! ملفّ واحد وصلتُ فيه من عصابة في السوق إلى رجلٍ يجلس في أعلى كراسي الدولة... فأرسلوا إليّ جوابهم هنا، داخل بيتي! لم يرفعوا عليّ دعوى، ولم يناقشوني بالبيّنة... أخذوا أمّك بأبشع ما يكون، وتركوك حيّاً أمام عيني حتى أعرف أنّ الدور القادم عليك إن نطقتُ بحرف!»
+
+انقطع صوته على سعال جافّ مكتوم، واستدار عن ابنه لحظة يمسح جبهته بظهر كفّه.
+
+تجمّد يونس في مكانه.
+
+لم تسقط منه دمعة، ولم يرتجف فكّه. على العكس؛ أحسّ بذلك البرود الغريب نفسه يغمر صدره فيهدّئ خفق قلبه، كأنّ الفجيعة حين بلغت ذروتها لم تحرقه بل أطفأت فيه كلّ حرارة. كان ينظر إلى ظهر أبيه المحنيّ، فيرى للمرّة الأولى حقيقة الرجل الذي كره صمته طوال حياته: أنزه محقّق في البلدة، كُسِر ظهره لأنّه آمن بالقانون، فابتلع لسانه ثمانية عشر عاماً ليحرس حياة طفله.
+
+قال يونس بصوت خافت، هادئ على نحوٍ جعل آدم يلتفت إليه مستغرباً:
+
+«وإذا كان القتلة عصابةً ومسؤولاً في الدولة... فلمَ كتبتْ أمّي عن خالي هارون أنّ قراراً قديماً ما زال يطارده؟ ولمَ أوصتني ألّا أبدأ بمن تسهل إدانته، بل بمن أخشى أن أظلمه؟»
+
+انحنى آدم والتقط سبحته من الأرض ببطء. وحين استقام واقفاً، كان الغضب قد زال عن وجهه ولم يبقَ فيه إلا تعب قديم لا دواء له.
+
+«لم أقل إنّهم غرباء كلّهم يا يونس... لو كانوا غرباء كلّهم، لهان الأمر.»
+
+مدّ آدم يده ببطء، فرأى يونس في أصابعه رجفة خفيفة يحاول الرجل إخفاءها:
+
+«أعطني القصاصة، وامنحني يومين. إن كانت الورقات الثلاث قد أُخذت من هذا البيت بيدٍ غير يد أمّك، فنحن لا ننبش ماضياً... نحن نوقظ عيناً لم تَنَم أصلاً.»
+
+نظر يونس إلى كفّ أبيه الممدودة، ثم إلى الساعة الملقاة على الطاولة. في داخله انطفأ شيء قديم كان ينتظر من أبيه أن يحلّ العقدة ويمسك بيده؛ وأدرك أنّ طريق أبيه — بكلّ نزاهته وصدقه — لم يأتِ بحقّ، ولن يأتي به.
+
+أعاد القصاصة إلى جيبه بهدوء.
+
+«لن أذهب إلى تلك الدائرة اليوم يا أبي. ولكنّني لن أعطيك الورقة... ولن أعيد الساعة إلى مسمارها.»
+
+لم يعترض آدم، ولم يرفع صوته. أنزل يده ببطء، وظلّ واقفاً في عتمة الممرّ ينظر إلى ابنه نظرة من يرى طفله يبتعد نحو ماء عميق ولا يملك أن يُمسك بثوبه.
+
+[DIVIDER]
+
+حين استبان ضوء الصبح على الحيطان، كان يونس يمشي في السكك القديمة شرق المدينة.
+
+هواء الفجر لاذع ونقيّ، ورائحة الخبز الحارّ تتسلّل من فرن صغير عند رأس الزقاق فتختلط برطوبة الرصيف المغسول بالندى. حديد دكّان يُرفع بصرير حادّ، وشيخ عائد من صلاة الفجر يجمع عباءته على صدره، وكلب هزيل ينسلّ في الظلّ.
+
+توقّف يونس أمام باب خشبي أخضر قد تقشّر طلاؤه عند الأطراف، وارتفع فوقه جدار متواضع يتدلّى من أعلاه غصن تينة يابسة الورق. لم يطرق هذا الباب منذ كان صبيّاً يمشي خلف أبيه في زيارات الأعياد القصيرة التي لا يُكمل فيها أحد قدح الشاي.
+
+رفع يده وقرع الباب ثلاثاً.
+
+مضت برهة حتى سُمع وقع نعلين بطيئين في الفناء، ثم انفرج الباب عن رجل جاوز الخمسين، عريض المنكبين رغم نحول وجهه، خطّ الشيب لحيته القصيرة، وفي عينيه تلك النظرة الكئيبة التي تُشبه صورة ليلى شبهاً يُوجع القلب.
+
+حدّق هارون في ابن أخته ثانيتين من غير أن تتحرّك في وجهه عضلة. لم يبدُ عليه فرح ولا نفور؛ بدا كرجل كان يعلم أنّ هذا الصباح آتٍ، وإن لم يعرف متى يُطرق بابه.
+
+«يونس؟ في هذه الساعة؟»
+
+«صباح الخير يا خالي. أأدخل، أم أنّ الوقت لا يناسب؟»
+
+أفسح له الرجل الباب من غير أن يزيد كلمة.
+
+كانت الدار أشدّ تقشّفاً ممّا يذكرها: فناء صغير نظيف البلاط، وغرفة جلوس ليس فيها إلا بُسُط قديمة، ورفّ عليه مصحف وكتب قليلة ومذياع صامت، ونافذة مشرعة على فسحة ضيّقة لا يُرى منها إلا التراب وساق التينة. دار رجل يعيش وحده منذ سنين كما يعيش من لا يريد أن يشهد أحد على أرقه.
+
+عاد هارون من المطبخ بصينية عليها قدحا شاي يتصاعد منهما البخار، فوضع أحدهما أمام يونس وجلس قبالته متّكئاً بذراعه على ركبته.
+
+«أبخير أبوك؟»
+
+«بخير. لم يُرسلني هو.»
+
+رفع هارون قدحه ونفخ فيه بهدوء، ثم نظر إلى يونس من فوق حافّة الزجاج:
+
+«أعرف أنّه لم يُرسلك. آدم لا يُرسل أحداً إذا أراد شيئاً... ولم يَعُد يريد منّي شيئاً منذ ثمانية عشر عاماً.»
+
+تأمّل يونس يد خاله الممسكة بالقدح: يد عريضة فيها ندبة قديمة بين الإبهام والسبّابة، هي اليد التي كتبت ليلى أنّها كانت تمسك بها في الأزقّة المظلمة.
+
+قال يونس بصوت مستوٍ لا حدّة فيه:
+
+«قرأتُ دفتر أمّي الأخضر البارحة.»
+
+لم يرتجف القدح في يد هارون، لكنّه وضعه على الصينية ببطء شديد، ومسح كفّيه ببعضهما كمن فرغ من حمل ثقيل.
+
+«أتركه آدم في درجها كلّ هذه السنين؟»
+
+«نعم. إلا ثلاث ورقات في آخره قُطعت بشفرة. أبي حلف أنّه لم يفتحه.»
+
+مالت شفتا هارون بظلّ ابتسامة مريرة:
+
+«آدم لا يكذب إذا حلف. هذا عيبه القديم ومقتله.»
+
+«فمن قطعها إذن يا خالي؟»
+
+«اسأل نفسك أوّلاً يا ابن أختي: ما الذي جئتَ تطلبه في هذا الصباح؟ أتحسب أنّك ستجد هنا قاتلاً تُسلّمه للشرطة فتنام قرير العين وقد أدّيتَ حقّ أمّك؟»
+
+شدّ يونس قامته، ونظر في عيني خاله بثبات أربك الرجل لحظة:
+
+«جئتُ أسألك عن كلام كتبتْه أمّي عنك قبل أن تُقتل. كتبتْ أنّك اتّخذتَ قراراً قديماً ما زلتَ تسمّيه ضرورة، وأنّ صديقاً لك منذ الطفولة يعرف ما حدث أكثر ممّا ينبغي. ما الذي بعتَه في تلك الدائرة يا خالي؟ ومن الذي ما زال يدخل بيتنا ويقطع أوراق أمّي؟»
+
+أطرق هارون طويلاً.
+
+مرّت دقيقة كاملة لم يُسمع فيها إلا صوت عصفور يقفز على غصن التينة، وهسيس الغلاية التي تبرد في المطبخ. ثم رفع الرجل عينيه، فإذا بهما محمرّتان بلا دمع، وفي صوته نبرة رجل لا يُنكر ذنبه بل يُجادل عنه كما يُجادل الغريق عن الخشبة التي تشبّث بها:
+
+«اسمع يا يونس... أمّك كانت أصفى منّا جميعاً، وكانت تظنّ أنّ الحقّ يُقال على كلّ حال. أمّا أنا فكنتُ أرى القوم الذين وقع آدم في طريقهم... أراهم عن قرب في تلك الدائرة، وأعرف يد الرجل الذي يُغطّيهم من فوق. حين جاؤوني يهدّدونني بليلى وبك، لم يطلبوا منّي أن أقتل أحداً؛ طلبوا أن أغضّ الطرف عن ورقة واحدة وأسكت. ظننتُ أنّي أشتري سلامة أختي وبيتها بثمن قبيح... قل لي وأنت في الثانية والعشرين، ولم ترَ اسم أختك على لسان رجل لا يخشى الله ولا القانون: أيّهما كنتَ ستختار؟»
+
+«ولكنّها قُتلت على كلّ حال.»
+
+لم يصرخ يونس؛ قالها بهدوء بارد كان أوجع على هارون من الصراخ.
+
+انخفض رأس الخال قليلاً، كأنّ الجملة أصابت موضعاً لم يعد يملك عنه دفاعاً.
+
+«نعم... قُتلت. لأنّها أبَت أن تقبل الصفقة التي عقدتُها عن ظهرها، وأبَت أن تسكت حين سكتُ أنا. وأبوك... أبوك حسب أنّه يكفي أن يكون نزيهاً ويجمع الأدلّة حتى ينتصر القانون، فلم يُدرك أنّ القانون كان في جيبهم قبل أن يبدأ التحقيق.»
+
+تأمّله يونس بصمت. لم يكن أمامه شيطان خالص؛ كان أمامه رجل اشترى النجاة بالتنازل، فخسر أخته ولم يربح من صفقته إلا هذا البيت الصامت وهذه الشيخوخة الوحيدة.
+
+سأله يونس بصوت خفيض:
+
+«والورقات الثلاث... من أخذها؟»
+
+هزّ هارون رأسه بأسىً عميق:
+
+«لا أدري متى أُخذت ولا من دخل بيتكم. لكن الذين لا يتركون أثراً خلفهم، ويُعيدون الدفتر إلى مكانه كأنّ شيئاً لم يكن، هم من يريدون أن يطمئنّوا أنّ أحداً لم يبقَ يُفتّش وراءهم.»
+
+«وصديقك القديم الذي ذكرتْه أمّي... أهو حيّ؟»
+
+تردّد هارون لحظة، ونظر إلى ابن أخته بعينين يغشاهما القلق الحقيقي، ثم أفلت منه الاسم خافتاً:
+
+«إدريس... حيّ، إن كان يُسمّى حيّاً من أغلق نوافذه على الدنيا منذ ذلك العام. لكن إياك أن تقرب بابه يا يونس. إدريس لم يخرج من الحكاية سالماً، وفتحُ بابه يُوقظ ناراً لا تقدر أنت ولا أبوك على إطفائها.»
+
+نهض يونس ببطء. كان قدح الشاي أمامه قد برد تماماً من دون أن يذوق منه قطرة.
+
+وقف هارون قبالته، وبدا لوهلة أنّه يريد أن يضع يده على كتف ابن أخته، لكنّ يده بقيت معلّقة بجنبه لم تتحرّك. قال وهو يشيّعه إلى الباب الأخضر:
+
+«ارجع إلى بيتك يا يونس، وارحم أباك. لا تقترب من ذلك الطريق قبل أن يظنّ من يرقبه أنّ ليلى عادت تكتب من جديد.»
+
+فتح يونس الباب وخرج إلى الزقاق المشمس.
+
+التفت وراءه قبل أن يبلغ المنعطف، فكان الباب الأخضر قد أُغلق تماماً، وظلّ غصن التينة اليابس يمتدّ فوق العتبة كذراع تحجب الطريق. أمّا يونس، فواصل سيره بخطىً متّزنة باردة؛ لم يعد يمشي مشية الفتى الذي يبحث عن إجابةٍ تريحه، بل مشية من أدرك للتوّ أنّ أبواب القانون مغلقة، وأنّ الطريق إلى قتلة أمه لا يبدأ بالشكوى.
+
+وخلف الباب المغلق، لم يرجع هارون إلى قدح الشاي البارد. وقف في منتصف الفناء لحظةً يُنصت إلى ابتعاد خطوات ابن أخته في الزقاق، ثم خطا مثقلَ القدمين إلى الغرفة الداخلية، وفتح درجاً قديماً لم يمتدّ إليه منذ أعوام، وأخرج منه ورقة صغيرة مطويّة ليس عليها إلا رقم واحد بهت حبره مع السنين.
+
+ظلّ يحدّق فيها طويلاً وهو يعلم أنّ الصمت الذي حرسوه ثمانية عشر عاماً قد انكسر، وأنّ من استأجروا ذلك الصمت لن يغفروا لمن يوقظه.`;
+
+    const CHAPTER_3_RAW = `توسّطتِ الشمسُ كبدَ السماءِ حينَ انسلّ يونسُ إلى الأزقّةِ الملتويةِ خلفَ السوقِ الشرقيّ.
+
+هنا تقتربُ الجدرانُ الطينيّةُ المائلةُ بعضُها من بعضٍ حتّى لا يبقى من السماءِ إلّا شريطٌ أزرقُ ضيّقٌ يَعبُرُ فوقَ الرؤوس، وتصعدُ من العتباتِ الرطبةِ رائحةُ الجيرِ المبلولِ والكمّونِ المحمّصِ وخشبِ الأبوابِ المتآكل. لم يكن يونسُ يلتفتُ في الوجوهِ التفاتَ الغريب، ولم يسألْ عابراً عن اسمٍ؛ لقد نشأ في بيتِ محقّقٍ يعرفُ أنّ الاسمَ الذي يُطرحُ في السوقِ يبلغُ أهلَهُ قبلَ أن تبلغَ قدما صاحبِهِ بابَهم.
+
+مالَ إلى دكّانٍ معتمٍ لبيعِ الكتبِ العتيقةِ يُلاصقُ الجدارَ الخلفيَّ للجامعِ القديم. في صدرِ الدكّانِ جلسَ ورّاقٌ أحدبُ الكتفين، يُمرّرُ ريشةً دقيقةً في غراءٍ أصفرَ ليشدّ بها كعبَ مجلّدٍ قديمٍ تفرّقتْ ملازمُه.
+
+وقفَ يونسُ عندَ الرفّ القريبِ يُقلّبُ كتاباً في أصولِ المحاكماتِ، ثمّ قالَ من غيرِ أن يرفعَ عينَيهِ عن الصفحات:
+
+«ألا تزالُ تقعُ في يدِكَ شروحُ المدوّناتِ العدليّةِ القديمةُ يا عمّ؟ قيلَ لي إنّ موظّفاً سابقاً في الدائرةِ الشرقيّةِ كانَ يجمعُها هنا ويسكنُ غيرَ بعيدٍ عن الجامع.»
+
+لم ينقطعِ الورّاقُ عن عملِهِ؛ مسحَ الزائدَ من الغراءِ بطرفِ خِرقةٍ باهتةٍ، ثمّ اختلسَ إليهِ نظرةً بطيئةً من فوقِ عدستَينِ سميكتَين:
+
+«تعني إدريس؟ انقطعتْ قدمُهُ عن السوقِ منذُ سنينَ يا بنيّ. ما عادَ يُطلّ على الناسِ، ولا يخرجُ إلّا لصبيّ العطّارِ جاري حينَ يبعثُ إليهِ مرّةً في الشهرِ ليحملَ لهُ صُرّةَ كافورٍ وورقاً أصفرَ يحفظُ بهِ كتُبَهُ من الأَرَضة.»
+
+«ألم يَنتقلْ عن الحيّ؟»
+
+«أينَ ينتقل؟ دارُهُ في آخرِ عطفةِ الجامعِ؛ البابُ الساجيُّ الذي تآكلَ دهانُهُ من المطر. لكنّكَ تُتعبُ نعلَيكَ؛ الرجلُ لا يبيعُ كتاباً، ولا يُجالسُ أحداً.»
+
+أعادَ يونسُ المجلّدَ إلى موضعِهِ بدقّة، ولم يذكرِ اسمَ خالِهِ ولا اسمَ نفسِهِ. شكرَ الورّاقَ ومضى نحو العطفة.
+
+[DIVIDER]
+
+في آخرِ الممرّ، حيثُ يقعُ ظلُّ المئذنةِ بارداً على الحجرِ حتّى الظهيرة، انكمشتْ دارُ إدريسَ على عتمتها. كانتْ نوافذُها الثلاثُ مطبقةً من الخارجِ بأقفالٍ حديديّةٍ قد أكلَ الصدأُ مفاصلَها حتّى التحمَ الحديدُ بالخشبِ كأنّهُ لم يُصنعْ ليُفتحَ قطّ.
+
+قرعَ يونسُ البابَ ثلاثاً بقبضةٍ هادئةٍ متّزنة.
+
+مضتْ برهةٌ لم يتحرّكْ فيها غيرُ حمامتينِ عبرتا إفريزَ الجامعِ بخفقٍ سريع. انتظرَ يونسُ، ثمّ أعادَ القرعَ بالإيقاعِ نفسِهِ؛ لا طرقَ متعجّلٍ ولا وجَلَ سائل، بل ثباتُ من يعلمُ أنّ وراءَ الخشبِ أُذُناً تحبسُ أنفاسَها.
+
+تحرّكَ نعلٌ خفيفٌ في الداخلِ ثمّ وقف. لم يُمسّ المزلاج؛ تسربَ من خلفِ الساجِ صوتٌ أجشُّ ضيّق:
+
+«من بالباب؟»
+
+«لا أريدُ أن أرميَ اسمي في العطفةِ يا عمّ إدريس. معي ورقةٌ بخطّ ليلى.»
+
+ثانيتانِ من سكوتٍ ممدودٍ، ثمّ صرَّ الترباسُ الحديديُّ ببطءٍ متقطّعٍ، وانفرجَ المصراعُ قيدَ شبرٍ واحد. أطلَّ من الفرجةِ وجهٌ نحيلٌ بارزُ الوجنتين، أشيبُ الفودَين، في عينَيهِ سهرٌ قديمٌ لم يعدْ يفرّقُ بينَ الليلِ والنهار.
+
+تثبّتتْ عينا الرجلِ في وجهِ يونسَ، ثمّ انحدرتا إلى القصاصةِ المطويّةِ بينَ أصابعِهِ. التفتَ إدريسُ التفاتةً سريعةً متوتّرةً إلى فمِ العطفةِ الخالي، ثمّ جذبَ الشابَّ من كمّهِ إلى الداخلِ بعجلةٍ خائفة، وردّ البابَ وأوصدَ الترباسَ مرّتين.
+
+في الداخل، كانَ الهواءُ راكداً بارداً، تضربُ فيهِ رائحةُ الكافورِ القويّةُ ممتزجةً بعبقِ الورقِ الرطبِ المخزونِ بلا شمس. ارتفعتْ على الجدرانِ رفوفٌ مائلةٌ تنوءُ بمجلّداتِ الفقهِ والقانونِ والتاريخ، ولم يكنْ ينفذُ من النهارِ إلّا خيطانِ نحيلانِ يخرقانِ شقوقَ الخشبِ المغلق، فتبدو ذرّاتُ الغبارِ فيهما كأنّها عالقةٌ في ماءٍ ساكن.
+
+ظلّ إدريسُ واقفاً في منتصفِ الغرفةِ ولم يَدعُ ضيفَهُ إلى الجلوس. لم يأخذِ القصاصةَ بعد؛ كانتْ سبّابتُهُ اليُمنى الملطّخةُ بالحبرِ الجافّ ترتجفُ ارتجافاً دقيقاً على جانبِ ثوبِهِ وهو يقولُ بصوتٍ حذرٍ خشن:
+
+«إن كانَ هارونُ قد أرسلكَ لتستخرجَ منّي عذراً يُريحُ ليلَهُ، فارجعْ إليهِ وقُلْ لهُ إنّي لا أملكُ صكوكَ براءة.»
+
+«هارونُ نهاني عن بابِك. أنا ابنُ ليلى.»
+
+سكنَ صدرُ إدريسَ فجأةً، ومدّ يدهُ ببطءٍ فتناولَ القصاصةَ وفتحَها تحتَ خيطِ الضوءِ المائل. ما إن وقعَ بصرُهُ على التاريخِ القديمِ واسمِ الدائرةِ الحكوميّةِ بحبرٍ أسودَ مائلٍ حتّى خَفتَتْ تلكَ الريبةُ القاسيةُ في عينَيهِ وحلّتْ محلّها كَسرةٌ قديمةٌ لا يمحوها الزمن.
+
+«يونس...»
+
+نظرَ إليهِ هذهِ المرّةَ نظرةَ مديونٍ جاءهُ وارثُ الدَّينِ بعدَ ثمانيةَ عشرَ عاماً. لم يُرحّبْ بهِ ولم يَعتنِقْهُ؛ أشارَ بيدٍ متعبةٍ إلى كرسيٍّ خشبيٍّ مقابلِ الطاولةِ، وجلسَ قبالتَهُ واضعاً القصاصةَ بينَهما كبيّنةٍ مطروحةٍ على بساطِ قضاء.
+
+«كانتْ تجلسُ على هذا الكرسيّ نفسِهِ قبلَ رحيلِها بأيّام...» همسَ إدريسُ وعيناهُ على الورقةِ لا على وجهِ يونس «...ما أشدَّ عنادَ أمّك. حتّى من تحتِ الترابِ تأبى إلّا أن تُعيدَنا جميعاً إلى المقعدِ نفسِه.»
+
+جلسَ يونسُ على حافّةِ الكرسيّ، ظهرُهُ مستقيمٌ وكفّاهُ على ركبتَيه:
+
+«لم تبقَ من آخرِ دفترِها إلّا هذهِ الورقةُ يا عمّ إدريس. قُطعتْ ثلاثُ ورقاتٍ قبلَها بشفرةٍ مستوية. أبي أخبرني هذا الفجرَ أنّه بلغَ في تحقيقهِ عصابةً ورجلاً في أعلى كراسي الدولة، وخالي أقرَّ أنّه سكتَ ليشتري سلامةَ أختِهِ فلم يشترِ إلّا خيبتَهُ. وأنت... كنتَ هناك. من القومُ الذينَ كسروا أنزهَ محقّقٍ في البلدةِ وذبحوا أمّي في بيتها؟»
+
+أطرقَ إدريسُ هنيهةً، ثمّ نهضَ فصبّ لنفسِهِ جرعةَ ماءٍ من إبريقٍ فخاريٍّ في الزاويةِ وشربَها وحدَهُ؛ كانَ طولُ العزلةِ قد أنساهُ حقَّ الضيف. عادَ فاستندَ بظهرِهِ إلى رفّ الكتبِ وتكلّمَ بصوتٍ خافتٍ مبحوح:
+
+«كنتُ وهارونُ نعملُ على أطرافِ تلكَ الدائرةِ يومَ كانَ آدمُ يُعدّ ملفّهُ. لو كانَ القومُ قطاعَ طريقٍ يختبئونَ في الخرائبِ لهانَ أمرُهم على أبيك. ما وقعَ فيهِ آدمُ لم يكنْ عصابةً فحسب يا يونس؛ كانَ نظاماً لهُ أختامُهُ ومحاضِرُهُ وقضاتُهُ. كلّما أمسكَ أبوكَ بخيطٍ في السوقِ، انقطعَ في مكتبٍ رسميٍّ بحجّةِ «خللٍ في الإجراء»، أو اختفى محضرٌ من الخزانةِ في ليلةٍ واحدة، أو نُقلَ قاضٍ شريفٌ إلى طرفِ البلادِ في الصباحِ التالي. وحينَ وصلَ آدمُ أخيراً إلى الورقةِ التي تربطُ سماسرةَ الدمِ بأعلى كرسيٍّ في الدائرة، لم يبعثوا إليهِ برصاصةٍ في الطريق.»
+
+«لمَ لم يقتلوه؟»
+
+«دمُ المحقّقِ النزيهِ يفضحُ صاحبَهُ ويوقظُ المدينة. أرادوا ما هو أوجعُ من القتل: أن يتركوهُ حيّاً مكسورَ الظهر، يمشي بينَ الناسِ حُجّةً صامتةً على أنّ النزاهةَ لا تحمي عتبةَ بيتٍ واحد.»
+
+تقدّمَ إدريسُ خطوةً نحو الطاولةِ، وقد تجمّعَ في عينَيهِ ضيقٌ قديمٌ لم يهدأْ منذُ ثمانيةَ عشرَ عاماً:
+
+«أتعرفُ متى أغلقتُ هذهِ النوافذَ بالحديدِ يا يونس؟ ليسَ يومَ قُتلتْ أمُّك... بل في اليومِ الثالثِ من عزائها. جاءَ ثلاثةٌ من رجالِ تلكَ الدائرةِ بثيابٍ ناصعةٍ ورائحةِ عودٍ هادئة. جلسوا في الصفّ الأوّل، وقرؤوا الفاتحةَ بأصواتٍ خاشعةٍ، ثمّ أمسكوا بكفّ أبيكَ يُصبّرونَهُ ويدعونَ للفقيدةِ بالرحمة! في تلكَ العشيّةِ لم أفقدْ إيماني باللهِ يا يونس، معاذَ الله... لكنّي فقدتُ بساطةَ الأسئلةِ التي كنتُ أظنُّ أنّها تكفي. أدركتُ أنّ الباطلَ الذي كنّا نقرأ عنهُ في الكتبِ ليسَ غولاً يمشي في العتمة؛ الباطلُ يقفُ في الصفّ الأوّلِ في المسجد، ويدعو للناسِ بالستر، ويُسمّي ذبحَ الأبرياءِ حفظاً للنظامِ ودرءاً للفتنة.»
+
+علقتْ رائحةُ الكافورِ في حلقِ يونسَ، ولم يرتجفْ في وجهِهِ عرق. قالَ بصوتٍ خافتٍ مُحكمٍ كأنّهُ يجمعُ أوراقَ قضيةٍ لا حكايةَ أمّهِ:
+
+«لكنّ رجالَ المكاتبِ الباردةِ لا يذبحونَ بهذهِ البشاعةِ يا عمّ إدريس. القتلُ للترهيبِ يكفيهِ طلقٌ سريع؛ فمن أينَ جاءَ كلُّ ذلكَ الغلّ؟»
+
+تردّدَ إدريسُ، وأشاحَ بوجهِهِ قليلاً نحو الشقّ المضيءِ في النافذة:
+
+«هذا سؤالٌ أكلَ نومي سنينَ ولم أبلغْ قرارَهُ. ما جرى في بيتكم تلكَ الليلةَ لم يكنْ حسابَ مصالحَ وحدَهُ؛ كانَ فيهِ طعمُ ثأرٍ شخصيٍّ قديم. وقبلَ مقتلِها بأسبوعٍ، جاءتني أمُّكَ هنا—واللهِ ما رأيتُ وجهَها شاحباً مثلَ ذلكَ اليوم—ولم تسألني عن ملفّ آدمَ ولا عن هارون. جلستْ على كرسيّكَ هذا وسألتني بصوتٍ يرتجفُ كأنّها تستفتي قاضياً في ذمّتها: [LAYLA_QUOTE]يا إدريس، إذا أخطأَ الإنسانُ مرّةً وهو يظنُّ أنّه يُحسن، فأصابَ غيرَهُ بأذىً لا يُجبر، ثمّ أبى المظلومُ أن يغفر... أيحقُّ لهُ أن يأخذَ حقَّهُ من غيرِ الجاني؟[/LAYLA_QUOTE] لم تُسمِّ أحداً، وقامتْ قبلَ أن أفهمَ عمّن تتكلّم.»
+
+سكتَ يونسُ ثانيةً طويلةً. ارتدّتْ في رأسِهِ تلكَ السطورُ الغامضةُ في الدفترِ الأخضرِ عن خطأٍ قديمٍ حملتْهُ أمُّهُ في صمت، فأحسّ للمرّةِ الأولى بوخزٍ غريبٍ في صدرِهِ—أنّ أمّهُ لم تكنْ طيفاً أبيضَ بلا ظلّ كما صوّرها خيالُهُ، بل امرأةً عاشتْ في هذا الوحلِ نفسِهِ وحملتْ منهُ ما لم يُكشفْ بعد.
+
+طوى ذلكَ الخاطرَ في جوفِهِ، وخرجتْ منهُ حيرةٌ أخرى ظلّتْ عالقةً في حلقِهِ منذُ الفجر، نطقَها ببطءٍ كأنّهُ يزنُ بها ذاكرتَهُ نفسَها:
+
+«أبي قالَ لي فجرَ اليومِ إنّهم تركوني حيّاً في الممرّ. لكنّني لا أذكرُ فزعاً يا عمّ إدريس. كلُّ ما بقيَ لي من أمّي شذراتٌ هادئة: رائحةُ ثوب، ودفءُ كفّ، وطرفُ وشاح، وبابٌ يُغلقُ برفقٍ في المساء. لم أسمعْ صراخاً قطّ.»
+
+توقّفتْ يدُ إدريسَ التي كانتْ تستندُ إلى الرفّ.
+
+التفتَ إلى يونسَ بعينَينِ يمتزجُ فيهما الذهولُ بشفقةٍ مُرّة، واقتربَ خطوةً وهو يقولُ بصوتٍ يكادُ لا يتجاوزُ شفتَيه:
+
+«الدارُ التي يدخلُها أولئكَ القومُ لا يُغلقُ بابُها برفقٍ يا يونس. الجيرانُ في آخرِ الزقاقِ سمعوا صرخةَ أمّكَ قبلَ أن تنقطعَ فجأةً... كلُّ من في الحيّ سمعَها إلّا أنت. كنتَ داخلَ البيتِ يا بنيّ، وحينَ دخلَ أبوكَ عندَ الثامنةِ والسبعِ عشرةَ دقيقةً لم يخرجْ من فمكَ حرفٌ واحد.»
+
+لم تَرتجفْ شفةُ يونس، ولم يتّسعْ بؤبؤُ عينَيه.
+
+غيرَ أنّ برودةً سريعةً انحدرتْ بينَ كتفَيهِ بلا سبب، وانكمشَ الهواءُ في صدرِهِ ثانيةً واحدةً، وابتعدَ صوتُ الغرفةِ كلُّهُ عن أُذُنَيهِ خطوتَينِ كأنّ لوحاً سميكاً من زجاجٍ نزلَ فجأةً بينَهُ وبينَ الرجلِ الواقفِ أمامَه. نظرَ إلى كفّيهِ المفتوحتَينِ على ركبتَيهِ فكانتا ساكنتينِ سكونَ الحجر، لا عرقٌ ينبضُ فيهما ولا إصبعٌ يرتعش. ومن قعرِ ذلكَ السكونِ الزجاجيّ، همسَ في أُذُنِهِ صوتُهُ الباطنيُّ هادئاً حادّاً: [INLINE_INNER]كلّهم سمعوها يا يونس... إلّا أنت. كيفَ يسكتُ طفلٌ في جوفِ صرخة؟[/INLINE_INNER]
+
+في لمحةٍ ارتفعَ الزجاجُ وعادَ صوتُ الغرفةِ ورائحةُ الكافورِ كما كانا، ولم يَبِنْ على وجهِ يونسَ شيءٌ ممّا مرّ به.
+
+رفعَ عينَيهِ إلى إدريس، فإذا فيهما صفاءٌ قاسٍ أربكَ الشيخَ أكثرَ ممّا يُربكُهُ البكاء:
+
+«إذن... ذُبحتْ أمّي في بيتها، وحضرَ قتلتُها عزاءَها بالعودِ والفاتحة، وأبي صمتَ، وخالي باعَ سكوتَهُ، وأنتَ أغلقتَ نوافذَكَ... والقانونُ في جيبِهم. قلْ لي يا عمّ إدريس: حينَ تُغلقُ المحكمةُ دونَ دمٍ حرام، ماذا يصنعُ صاحبُ الدم؟»
+
+عادَ إدريسُ إلى كرسيّهِ ببطءٍ وقد أدركَ أنّ الأرضَ تحتَ الحديثِ قد اشتعلتْ:
+
+«يَصبرُ على قضاءِ اللهِ، ويعلمُ أنّ اللهَ لا يغفلُ عمّا يعملُ الظالمون... وإنّما يُؤخّرُهم ليومٍ تشخصُ فيهِ الأبصار.»
+
+«ليومِ القيامة؟» قاطعَهُ يونسُ بضحكةٍ قصيرةٍ جافّة، ومالَ بجسدِهِ فوقَ الطاولةِ «أهذا كلُّ ما خرجتَ بهِ من هذهِ الرفوفِ كلّها؟ أن نُحيلَ دمَ المظلومينَ كلَّهُ إلى الآخرةِ، ونتركَ الدنيا للقتلةِ يُديرونَها باسمِ النظامِ والستر؟ ألم يُنزِلِ اللهُ ﴿وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ﴾؟ ألم يأمرْنا بردّ الظالمِ والأخذِ على يدِهِ؟»
+
+«القصاصُ قضاءُ عدلٍ يا ابنَ آدم، لا ثأرُ مكلومٍ أعمتْهُ حرقتُهُ!» ردّ إدريسُ بصوتٍ ارتفعَ فجأةً في الغرفةِ المغلقة.
+
+«ومَن يُقيمُ القضاءَ إذا كانَ القاتلُ هو الذي يُعيّنُ القاضي؟!» لم يرفعْ يونسُ صوتَهُ بقدرِ ما شحذَهُ حتّى صارَ حادّاً وموجعاً «أبي وقفَ خارجَ أسوارِهم بالبيّنةِ والشرفِ، فداسوا زوجتَهُ في بيتها وتركوهُ حيّاً عبرةً للناس. إن كانَ لا سبيلَ إلى رقابِهم من بابِ المحكمةِ يا عمّ إدريس... فلن أقفَ عندَ بابِ المحكمةِ أنتظرُهم أن يموتوا على فُرُشِهم موقّرين. من أرادَ أن يبلغَ من يملكُ الخنجر، دخلَ إليهم من بابِهم.»
+
+تجمدَ إدريسُ في مقعدِهِ. اتّسعتْ عيناهُ وهو يقرأُ المعنى العاريَ في الجملةِ الأخيرة، ثمّ ضربَ بكفّهِ على سطحِ الطاولةِ حتّى اهتزّتِ المقلمةُ النحاسيّة:
+
+«تدخلُ إليهم من بابِهم؟! أَتسمعُ ما ينطقُ بهِ لسانُكَ يا ولد؟!»
+
+«أسمعُهُ جيّداً. أنا لا أطلبُ مالَهم، ولا أشتهي كراسيهم، ولا أريدُ أن أصيرَ واحداً منهم. أريدُ حقّي وأسماءَ من دخلوا بيتنا ومن أمرَهم—أريدُ أن أنتقمَ لدمِ أمّي.»
+
+انحنى إدريسُ فوقَ الطاولةِ حتّى كادَ وجهُهُ يبلغُ وجهَ يونس، وتهدّجَ صوتُهُ بينَ الغضبِ والهلع:
+
+«اسمعني يا ابنَ ليلى! أنتَ تسألني لمَ يُمهلُ اللهُ الظالمَ ويُؤخّرُ نصرَ المظلوم؟ وأنا أقولُ لكَ: الابتلاءُ ليسَ في تأخّرِ العقوبةِ على القاتل؛ الابتلاءُ هو *ماذا تصيرُ أنتَ حينَ يتأخّرُ العدلُ؟* الشيطانُ لا يجيءُ إلى شابٍّ تقيٍّ فيقولُ لهُ اكفرْ بربّكَ واسرقْ! ذاكَ وسواسُ البلهاء. الشيطانُ يدخلُ عليكَ من بابِ الغيرةِ على الحقّ، ومن بابِ دمِ أمّكَ الذي لم يَبرُد! يقولُ لكَ: أنتَ داخلٌ لتنتقمَ فقط، قلبُكَ نظيفٌ ونيّتُكَ صافية! فتُسوّغُ لنفسِكَ أوّلَ كذبةٍ لتبلغَهم، ثمّ تسكتُ عن مظلومٍ واحدٍ كي لا ينكشفَ أمرُكَ، ثمّ تُصافحُ يداً ملوّثةً بحجّةِ الضرورة...»
+
+«قلتُ لكَ لن أصيرَ منهم!» قاطعَهُ يونسُ بحدّةٍ باردةٍ، وقد شدّ فكَّهُ.
+
+«وأمُّكَ كانتْ تقولُ لكَ إنّ *النيّةَ لا تمحو الأثر*!» صاحَ إدريسُ ثمّ انقطعَ صوتُهُ على سعالٍ جافٍّ مبحوح، فمسحَ فمَهُ بظهرِ كفّهِ وأكملَ بصوتٍ أهدأَ وأوجع: «ما دخلَ رجلٌ حظيرةَ الباطلِ وهو يحلفُ أنّه يحملُ سراجَهُ في جيبِهِ، إلّا انطفأَ سراجُهُ قبلَ أن يبلغَ منتصفَ الطريق... حتّى يستيقظَ ذاتَ فجرٍ فإذا هو يعبدُ ثأرَهُ ويُسمّيهِ عدلَ الله.»
+
+سكتَ يونسُ لحظةً، لم يطأطئْ فيها بصرَهُ، ولم يهربْ من وطأةِ الكلام. كانَ في جوفِ حُجّةِ إدريسَ صدقٌ يلسعُ القلب؛ غيرَ أنّ يونسَ أدارَ عينَيهِ ببطءٍ نحو النوافذِ الثلاثِ المشدودةِ بالأقفالِ الصدئةِ، ثمّ ردّ بصرَهُ إلى الشيخِ وسألَهُ بصوتٍ منخفضٍ خالٍ من الرحمة:
+
+«والذي لم يدخلِ الحظيرةَ يا عمّ إدريس... هل نجا؟»
+
+تجمّدتْ شفتا إدريس، فواصلَ يونسُ دونَ أن يرمش:
+
+«أجِبني بربّكَ الذي تستشهدُ بهِ الآن. كلُّ هذهِ الآياتِ التي تُلقيها عليّ في الورعِ واتّقاءِ الفتنة... أهي تقوى حقّاً، أم غطاءٌ نظيفٌ لجبنِكَ؟ أيّهما أثقلُ في ميزانِ اللهِ يومَ العرض: رجلٌ خاطرَ بدمِهِ وسمعتِهِ ليأخذَ حقَّ امرأةٍ ذُبحتْ في دارِها، أم رجلٌ يقرأُ الفقهَ كلَّ ليلةٍ خلفَ شبابيكَ من حديد، ويحفظُ يدَيهِ بيضاوَينِ بالاستغفارِ بينما أختُ صديقِهِ تُذبحُ على بُعدِ زقاقَينِ منه؟»
+
+انكسرتْ عينُ إدريسَ في تلكَ الثانية.
+
+لم ينهضْ، ولم يُجادلْ؛ ارتخى كتفاهُ ببطءٍ وسندَ ظهرَهُ إلى مسندِ الكرسيّ، كأنّ الحُجّةَ التي ظلّ يرمّمُها ثمانيةَ عشرَ عاماً بينَ الكتبِ قد سقطتْ دفعةً واحدةً تحتَ سؤالِ شابٍّ في الثانيةِ والعشرين. فتحَ فمَهُ ليقولَ شيئاً، فلم يخرجْ منهُ غيرُ نَفَسٍ قصيرٍ مكسور.
+
+وفي تلكَ اللحظةِ نفسِها—والغرفةُ تضيقُ بصمتِهما حتّى لا تحتملَ حرفاً زائداً—انطلقَ من فوقِ الجدارِ الملاصقِ صوتُ مؤذّنِ الجامعِ القديمِ جهوريّاً شجيّاً:
+
+[ADHAN] «الله أكبر... الله أكبر...»
+
+توقّفَ كلُّ شيءٍ داخلَ الدار.
+
+لم ينظرْ أحدُهما إلى الآخر. تسلّلتْ حروفُ الأذانِ عبرَ شقوقِ الخشبِ المغلقِ مع خيطَينِ من شمسِ الظهرِ وغبارِ السنين، فملأتْ صدريهما معاً—لكنّ الكلمةَ الواحدةَ نزلتْ على قلبَينِ متباعدَين: سمعَ فيها يونسُ صغَرَ كلّ كرسيٍّ وكلّ شبكةٍ تتجبّرُ على خلقِ الله، وسمعَ فيها إدريسُ هوانَ الإنسانِ وعجزَهُ وخيبةَ كلّ علمٍ لم يردَّ عن بريءٍ أذى.
+
+لمّا انقطعَ آخرُ نداءٍ في العطفة، قامَ يونسُ بهدوءٍ وطوى القصاصةَ ودسّها في جيبِ قميصِهِ.
+
+بقيَ إدريسُ جالساً لا يتحرّكُ، أصابعُهُ متشابكةٌ فوقَ ركبتَيهِ وعيناهُ على الأرضِ الخشبيّة. وحينَ مدّ يونسُ يدهُ إلى الترباسِ الحديديّ، جاءهُ صوتُ الشيخِ من خلفِهِ خافتاً متهدّجاً:
+
+«لستُ أهلاً لأن أَعِظَكَ يا ابنَ ليلى، وقد خذلتُ أمّكَ يومَ احتاجتْ إلى شجاعةٍ لا إلى كتب. لكن احفظْ عنّي كلمةً واحدةً وأنتَ تمضي: إن اقتربتَ منهم لتأخذَ حقّكَ، فلا تَخَفْ من سكينِهم وحدَها... خَفْ من اليومِ الذي تسمعُهم فيهِ يبرّرونَ باطلَهم بصوتٍ هادئٍ يُشبهُ صوتَ الحقّ، فتضطرُّ أن تحرسَ قلبَكَ بيدَيكَ كي لا يلتبسَ عليكَ الوجهان.»
+
+التفتَ يونسُ عندَ العتبة، وضوءُ الظهرِ يغمرُ نصفَ وجهِهِ ونصفُهُ الآخرُ ما زالَ في عتمةِ الغرفة، وقالَ بثباتٍ قاطعٍ لا تردّدَ فيه:
+
+«لن يلتبسَ عليّ وجهُ من ذبحَ أمّي يا عمّ إدريس.»
+
+فتحَ البابَ وخرجَ إلى العطفة، فأُغلقَ المصراعُ خلفَهُ بصريرِ مزلاجٍ عادَ إلى صدئه.
+
+[DIVIDER]
+
+بلغَ يونسُ بيتَ أبيهِ بعدَ الظهرِ بساعةٍ، والشمسُ لا تزالُ عاليةً تصبغُ جدرانَ الشارعِ ببياضٍ قاسٍ.
+
+فتحَ البابَ الخارجيَّ وأغلقَهُ برفقٍ. في الممرّ، كانتْ ساعةُ الحائطِ ما تزالُ ملقاةً على ظهرِها فوقَ الطاولةِ الصغيرةِ، عقرباها جامدانِ عندَ الثامنةِ والسبعِ عشرةَ دقيقةً يحدّقانِ في السقف، والمستطيلُ الأفتحُ على الجدارِ فوقَها عارياً بلا غطاء.
+
+سمعَ خطوتَينِ تخرجانِ من غرفةِ الجلوسِ نحو الممرّ.
+
+كانَ آدمُ واقفاً هناكَ في قميصٍ منزليٍّ قديم، وسبحتُهُ ملفوفةٌ على معصمِهِ، وعيناهُ حادّتانِ برغمِ كُدرةِ السهرِ تحتَهما. لم يسألْهُ أينَ كانَ؛ بل خطا نحو الطاولةِ الصغيرةِ ببطءٍ ليُعيدَ غطاءَ الساعةِ الخلفيَّ الملقى بجانبِها، فمرّ على بُعدِ ذراعٍ واحدةٍ من يونس.
+
+توقّفتْ يدُ آدمَ في الهواءِ نصفَ ثانية.
+
+في تلكَ المسافةِ الضيّقةِ التقطَ أنفُ المحقّقِ القديمِ ما لا يُخطئُهُ: أثرٌ حادٌّ خفيفٌ من رائحةِ الكافورِ والورقِ الرطبِ المخزونِ يعلقُ بكمّ قميصِ ابنه. رفعَ آدمُ رأسَهُ ببطءٍ فتفحّصَ وجهَ يونسَ؛ لم يكنْ فيهِ ذلكَ الغضبُ الفائرُ الذي خرجَ بهِ فجراً، بل سكونٌ صلبٌ مَصقولٌ—وآدمُ يعرفُ من ثلاثينَ عاماً في غرفِ التحقيقِ أنّ المرءَ حينَ يكفُّ عن الغضبِ فجأةً لم يَقتنعْ بالسكوت، بل قطعَ في نفسِهِ عهداً.
+
+استقامَ آدمُ، وبقيَ واقفاً قبالةَ ابنِهِ في الممرّ الضيّقِ، وقالَ بصوتٍ خافتٍ مبحوحٍ يَزِنُ كلَّ حرفٍ فيه:
+
+«بيتُ هارونَ ليسَ فيهِ كافورٌ يحفظُ الكتبَ يا يونس. أفتحَ لكَ إدريسُ بابَهُ... أم فتحَ عليكَ ما عجزَ هو عن النظرِ إليه؟»
+
+لم يرتبكْ يونسُ، ولم يُحوّلْ عينَيهِ عن وجهِ أبيهِ. لم يدهشْهُ أنّ آدمَ قرأَ خطوتَهُ من غيرِ أن يتبعَهُ؛ هو يعرفُ الرجلَ الذي ربّاه. لكنّهُ لم يرفعْ صوتَهُ كما فعلَ الفجر، ولم يعتذرْ؛ اكتفى بأنْ قالَ بهدوءٍ مستوٍ بارد:
+
+«لم يُخبرني شيئاً لم يبدأْ من هذا البيتِ يا أبي.»
+
+انقبضتْ أصابعُ آدمَ على حبّاتِ السبحةِ حتّى ابيضّتْ مفاصلُها.
+
+لم يَخفِ الأبُ من العنادِ ولا من الجملة؛ خافَ من تلكَ النظرةِ الساكنةِ الفارغةِ من الوجل—النظرةُ نفسُها التي رآها مرّةً واحدةً قبلَ ثمانيةَ عشرَ عاماً في عيني طفلٍ جالسٍ وحدَهُ في هذا الممرّ، ولم يظنَّ يوماً أنّه سيراها مرّةً أخرى في وجهِ رجلٍ يقفُ أمامَهُ طولاً بطول.
+
+تلاقتْ أعينُهما ثلاثَ ثوانٍ ثقيلةٍ كادَ يختنقُ فيها الهواءُ بينَ الجدارَين. فتحَ آدمُ شفتَيهِ ثمّ أطبقَهما، وقد أدركَ أنّ الكلامَ الآنَ لن يَردّ ابنَهُ خطوةً واحدةً إلى الوراء.
+
+لم ينتظرْ يونسُ حرفاً آخر. أومأَ إيماءةً قصيرةً جامدةً، وتجاوزَ أباهُ في الممرّ بخطىً متّزنةٍ إلى غرفتِهِ، وأغلقَ بابَها خلفَهُ بإقفالٍ هادئٍ ثقيلٍ تردّدَ صداهُ في الصالةِ الخالية.
+
+بقيَ آدمُ وحدَهُ عندَ الطاولةِ الصغيرة. مدّ يدَهُ ببطءٍ نحو الساعةِ الملقاةِ على ظهرِها، فتوقّفتْ أصابعُهُ فوقَ إطارِها الخشبيّ دونَ أن تلمسَها، ثمّ سحبَها إلى جنبِهِ ومضى إلى غرفةِ الجلوس، تاركاً الساعةَ حيثُ هي، والمستطيلَ العاريَ على الجدارِ مفتوحاً كما كان.
+
+[DIVIDER]
+
+في الشارعِ الهادئِ المتفرّعِ عن بيتِ آدم، وبعدَ أقلَّ من دقيقةٍ من انغلاقِ البابِ الخشبيّ خلفَ يونس، توقّفَ رجلٌ عاديُّ الهيئةِ عندَ زاويةِ دكّانٍ صغيرٍ يبيعُ الصحفَ والماءَ المبرّد.
+
+لم يكنْ في هيئتِهِ ما يستوقفُ عابراً: قميصٌ فاتحٌ مكويٌّ بعناية، ووجهٌ مألوفٌ كوجوهِ الموظّفينَ والسائقين، وزجاجةُ ماءٍ باردٍ وضعَ ثمنَها على المنضدةِ بدقّةٍ قبلَ أن يبتعدَ بضعَ خطواتٍ في ظلّ الجدار.
+
+اهتزّ هاتفُهُ في جيبِهِ اهتزازةً واحدةً خافتة، فرفعَهُ إلى أُذُنِهِ ومشى ببطءٍ في الاتّجاهِ المعاكسِ لبيتِ آدم. أصغى ثانيتَينِ من غيرِ أن يقاطعَ المتكلّم، ثمّ قالَ بصوتٍ هادئٍ رتيبٍ يشبهُ صوتَ كاتبٍ يُثبتُ قيداً في سجلٍّ يوميّ:
+
+«نعم... بعدَ مكالمةِ خالِهِ صباحاً رصدنا عطفةَ الجامع. دخلَ دارَ إدريسَ قبلَ الظهرِ، وخرجَ بعدَ الأذانِ مباشرةً، ومشى وحدَهُ حتّى دخلَ بيتَ أبيهِ الآن. لم يتوقّفْ في السوقِ ولم يُكلّمْ أحداً في الطريق.»
+
+سكتَ هنيهةً يتلقّى الأمر، ثمّ أومأَ برأسِهِ إيماءةً خفيفةً وهو يعبرُ الرصيف:
+
+«مفهوم. نبقى على مسافةٍ ولا نقترب... أمّا هارونُ فقد أُبلغَ ألّا يعاودَ الاتصالَ بذلكَ الرقمِ مرّةً أخرى.»
+
+أغلقَ الهاتفَ، وأعادَهُ إلى جيبِهِ، وذابَ بينَ العابرينَ في الشارعِ العريضِ كأنّ عيناً لم تكنْ تمشي خلفَ يونسَ منذُ الظهر.`;
+
+    const CORE_CHAPTERS = [
+      { id: 'core-1', label: 'الفصل الأول', title: 'ميراث الصمت', raw: CHAPTER_1_RAW, isCore: true },
+      { id: 'core-2', label: 'الفصل الثاني', title: 'مَنْ يَرِثُ ذُنُوبَ الغَائِبِينَ؟', raw: CHAPTER_2_RAW, isCore: true },
+      { id: 'core-3', label: 'الفصل الثالث', title: 'نَوَافِذُ لَا تُفْتَحُ لِلرِّيحِ', raw: CHAPTER_3_RAW, isCore: true }
+    ];
+
+    /* =====================================================================
+       إدارة الحالة والتخزين المحلي
+       ===================================================================== */
+    const STORAGE_KEY_CHAPTERS = 'dayajir_custom_chapters_v2';
+    const STORAGE_KEY_THEME = 'dayajir_theme_v2';
+    const STORAGE_KEY_FONT = 'dayajir_font_size_v2';
+    const STORAGE_KEY_LINE = 'dayajir_line_height_v2';
+
+    const LINE_HEIGHT_MODES = [
+      { label: 'مضغوط', value: 1.9 },
+      { label: 'متوازن', value: 2.2 },
+      { label: 'واسع', value: 2.55 }
+    ];
+
+    let currentSection = 'cover';
+    let currentChapterIndex = 0;
+    let currentFontSize = 1.38;
+    let currentLineIdx = 1;
+    let pendingConfirmAction = null;
+
+    function getCustomChapters() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CHAPTERS);
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setCustomChapters(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY_CHAPTERS, JSON.stringify(list));
+      } catch (e) {
+        showToast('تعذّر الحفظ في الذاكرة المحلية للمتصفح.');
+      }
+    }
+
+    function getAllChapters() {
+      return [...CORE_CHAPTERS, ...getCustomChapters()];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toArabicDigits(num) {
+      return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+
+    function countWords(text) {
+      const clean = String(text)
+        .replace(/\[(NOTEBOOK_MULTI|NOTEBOOK|NOTE|INNER_VOICE|DIVIDER|ADHAN)\]/g, '')
+        .replace(/\[\/?(LAYLA_QUOTE|INLINE_INNER)\]/g, '')
+        .replace(/\|\|/g, ' ')
+        .replace(/\*/g, '')
+        .trim();
+      return clean ? clean.split(/\s+/).length : 0;
+    }
+
+    function formatInlineLiterary(escapedText) {
+      return escapedText
+        .replace(/\[LAYLA_QUOTE\]([\s\S]*?)\[\/LAYLA_QUOTE\]/g, '<span class="layla-quote">$1</span>')
+        .replace(/\[INLINE_INNER\]([\s\S]*?)\[\/INLINE_INNER\]/g, '<span class="inner-voice-box block my-4">$1</span>')
+        .replace(/(﴿[^﴾]+﴾)/g, '<span class="quran-verse">$1</span>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    }
+
+    /* =====================================================================
+       تحويل نص الفصل إلى عناصر HTML أدبية منسّقة
+       ===================================================================== */
+    function renderRawToHtml(raw) {
+      const blocks = raw.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+      return blocks.map(block => {
+        if (block === '[DIVIDER]' || block === '* * *' || block === '***') {
+          return `<div class="ornamental-divider" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>`;
+        }
+        if (block.startsWith('[ADHAN]')) {
+          const content = block.replace('[ADHAN]', '').trim();
+          return `<div class="adhan-call">${escapeHtml(content)}</div>`;
+        }
+        if (block.startsWith('[NOTEBOOK_MULTI]')) {
+          const content = block.replace('[NOTEBOOK_MULTI]', '').trim();
+          const parts = content.split('||').map(p => `<p>${formatInlineLiterary(escapeHtml(p.trim()))}</p>`).join('');
+          return `<div class="notebook-card">${parts}</div>`;
+        }
+        if (block.startsWith('[NOTEBOOK]')) {
+          const content = block.replace('[NOTEBOOK]', '').trim();
+          return `<div class="notebook-card"><p>${formatInlineLiterary(escapeHtml(content))}</p></div>`;
+        }
+        if (block.startsWith('[NOTE]')) {
+          const content = block.replace('[NOTE]', '').trim();
+          return `<div class="note-slip"><p>${formatInlineLiterary(escapeHtml(content))}</p></div>`;
+        }
+        if (block.startsWith('[INNER_VOICE]')) {
+          const content = block.replace('[INNER_VOICE]', '').trim();
+          return `<div class="inner-voice-box"><p>${formatInlineLiterary(escapeHtml(content))}</p></div>`;
+        }
+        return `<p>${formatInlineLiterary(escapeHtml(block))}</p>`;
+      }).join('');
+    }
+
+    /* =====================================================================
+       التنقل بين الأقسام والفصول
+       ===================================================================== */
+    function switchSection(sectionId) {
+      currentSection = sectionId;
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('section-' + sectionId);
+      if (target) target.classList.add('active');
+
+      // تحديث أزرار التنقل
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === sectionId;
+        btn.classList.toggle('bg-[var(--accent-soft)]', isActive);
+        btn.classList.toggle('text-[var(--accent)]', isActive);
+      });
+
+      // إظهار شريط التقدم في القارئ فقط
+      const progress = document.getElementById('reading-progress');
+      progress.style.display = sectionId === 'reader' ? 'block' : 'none';
+
+      if (sectionId === 'reader') {
+        renderReader();
+      } else if (sectionId === 'writer') {
+        renderWriterCorner();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateReadingProgress();
+    }
+
+    function openChapter(idx) {
+      const all = getAllChapters();
+      if (idx < 0 || idx >= all.length) idx = 0;
+      currentChapterIndex = idx;
+      switchSection('reader');
+    }
+
+    function navigateChapter(delta) {
+      const next = currentChapterIndex + delta;
+      const all = getAllChapters();
+      if (next >= 0 && next < all.length) {
+        currentChapterIndex = next;
+        renderReader();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderReader() {
+      const all = getAllChapters();
+      if (currentChapterIndex >= all.length) currentChapterIndex = 0;
+      const ch = all[currentChapterIndex];
+
+      // شريط اختيار الفصول
+      const pills = document.getElementById('chapter-selector-pills');
+      pills.innerHTML = all.map((item, idx) => {
+        const active = idx === currentChapterIndex;
+        return `
+          <button
+            onclick="openChapter(${idx})"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              active
+                ? 'bg-[var(--accent)] text-[#0d0f12] font-bold'
+                : 'surface-elevated text-[var(--text-primary)] hover:border-[var(--accent)]'
+            }"
+          >
+            ${escapeHtml(item.label)}: ${escapeHtml(item.title)}
+          </button>
+        `;
+      }).join('');
+
+      // بيانات الفصل ومحتواه
+      const words = countWords(ch.raw);
+      const mins = Math.max(1, Math.round(words / 180));
+      document.getElementById('reader-meta-label').textContent = ch.label;
+      document.getElementById('reader-meta-time').textContent = `نحو ${toArabicDigits(mins)} دقيقة قراءة • ${toArabicDigits(words)} كلمة`;
+
+      document.getElementById('reader-ch-label').textContent = ch.label;
+      document.getElementById('reader-ch-title').textContent = `{${ch.title}}`;
+      document.getElementById('reader-ch-content').innerHTML = renderRawToHtml(ch.raw);
+
+      document.getElementById('btn-prev-chapter').disabled = currentChapterIndex === 0;
+      document.getElementById('btn-next-chapter').disabled = currentChapterIndex === all.length - 1;
+    }
+
+    /* =====================================================================
+       خزانة السرائر (الشخصيات / الرموز)
+       ===================================================================== */
+    function switchVaultTab(tab) {
+      const charsGrid = document.getElementById('vault-chars-grid');
+      const symbolsGrid = document.getElementById('vault-symbols-grid');
+      const btnChars = document.getElementById('vault-tab-chars');
+      const btnSymbols = document.getElementById('vault-tab-symbols');
+
+      const isChars = tab === 'chars';
+      charsGrid.classList.toggle('hidden', !isChars);
+      charsGrid.classList.toggle('grid', isChars);
+      symbolsGrid.classList.toggle('hidden', isChars);
+      symbolsGrid.classList.toggle('grid', !isChars);
+
+      btnChars.className = `px-6 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer ${
+        isChars ? 'bg-[var(--accent)] text-[#0d0f12]' : 'surface-elevated text-[var(--text-primary)]'
+      }`;
+      btnSymbols.className = `px-6 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer ${
+        !isChars ? 'bg-[var(--accent)] text-[#0d0f12]' : 'surface-elevated text-[var(--text-primary)]'
+      }`;
+    }
+
+    /* =====================================================================
+       أدوات القراءة والأنماط ووضع التركيز
+       ===================================================================== */
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      try { localStorage.setItem(STORAGE_KEY_THEME, theme); } catch (e) {}
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const active = btn.getAttribute('data-theme-btn') === theme;
+        btn.classList.toggle('bg-[var(--accent)]', active);
+        btn.classList.toggle('text-[#0d0f12]', active);
+        btn.classList.toggle('text-[var(--text-secondary)]', !active);
+      });
+    }
+
+    function adjustFontSize(delta) {
+      currentFontSize = Math.min(2.0, Math.max(1.05, +(currentFontSize + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--reader-font-size', currentFontSize + 'rem');
+      try { localStorage.setItem(STORAGE_KEY_FONT, currentFontSize); } catch (e) {}
+    }
+
+    function cycleLineHeight() {
+      currentLineIdx = (currentLineIdx + 1) % LINE_HEIGHT_MODES.length;
+      const mode = LINE_HEIGHT_MODES[currentLineIdx];
+      document.documentElement.style.setProperty('--reader-line-height', mode.value);
+      document.getElementById('line-height-btn').textContent = 'التباعد: ' + mode.label;
+      try { localStorage.setItem(STORAGE_KEY_LINE, currentLineIdx); } catch (e) {}
+    }
+
+    function toggleFocusMode(enable) {
+      document.body.classList.toggle('focus-mode', enable);
+      if (enable) showToast('تم تفعيل وضع التركيز للقراءة الغامرة.');
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof force === 'boolean') {
+        menu.classList.toggle('hidden', !force);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function updateReadingProgress() {
+      if (currentSection !== 'reader') return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      document.getElementById('reading-progress').style.width = pct + '%';
+    }
+
+    /* =====================================================================
+       ركن الكاتب: الإضافة، التعديل، الحذف، الإحصائيات، التصدير
+       ===================================================================== */
+    function renderWriterCorner() {
+      const all = getAllChapters();
+      const totalWords = all.reduce((sum, ch) => sum + countWords(ch.raw), 0);
+      document.getElementById('stat-chapters').textContent = toArabicDigits(all.length);
+      document.getElementById('stat-words').textContent = toArabicDigits(totalWords);
+
+      const custom = getCustomChapters();
+      const listEl = document.getElementById('custom-chapters-list');
+      if (custom.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-[var(--text-secondary)] leading-6">لم تُضف فصول جديدة بعد. استخدم النموذج المجاور لإضافة الفصل الرابع وما بعده.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = custom.map(ch => `
+        <div class="surface-elevated rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold text-[var(--accent)]">${escapeHtml(ch.label)}</div>
+              <div class="font-serif-ar text-lg font-bold">${escapeHtml(ch.title)}</div>
+            </div>
+            <span class="text-[11px] text-[var(--text-secondary)]">${toArabicDigits(countWords(ch.raw))} كلمة</span>
+          </div>
+          <div class="flex items-center gap-3 pt-1 text-xs">
+            <button onclick="openChapterById('${ch.id}')" class="text-[var(--accent)] font-bold hover:underline cursor-pointer">قراءة</button>
+            <button onclick="editCustomChapter('${ch.id}')" class="text-[var(--text-primary)] hover:underline cursor-pointer">تعديل</button>
+            <button onclick="confirmDeleteChapter('${ch.id}')" class="text-red-400 hover:underline cursor-pointer">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openChapterById(id) {
+      const idx = getAllChapters().findIndex(c => c.id === id);
+      if (idx !== -1) openChapter(idx);
+    }
+
+    function updateLiveDraftWords() {
+      const body = document.getElementById('input-ch-body').value;
+      document.getElementById('live-draft-words').textContent = `${toArabicDigits(countWords(body))} كلمة`;
+    }
+
+    function saveCustomChapter(event) {
+      event.preventDefault();
+      const id = document.getElementById('edit-chapter-id').value;
+      const label = document.getElementById('input-ch-label').value.trim();
+      const title = document.getElementById('input-ch-subtitle').value.trim();
+      const raw = document.getElementById('input-ch-body').value.trim();
+      if (!label || !title || !raw) return;
+
+      const list = getCustomChapters();
+      if (id) {
+        const idx = list.findIndex(c => c.id === id);
+        if (idx !== -1) list[idx] = { ...list[idx], label, title, raw };
+        showToast('تم تحديث الفصل بنجاح.');
+      } else {
+        list.push({ id: 'user-' + Date.now(), label, title, raw, isCore: false });
+        showToast('تم حفظ الفصل الجديد في الرواية.');
+      }
+
+      setCustomChapters(list);
+      resetWriterForm();
+      renderWriterCorner();
+    }
+
+    function editCustomChapter(id) {
+      const ch = getCustomChapters().find(c => c.id === id);
+      if (!ch) return;
+      document.getElementById('edit-chapter-id').value = ch.id;
+      document.getElementById('input-ch-label').value = ch.label;
+      document.getElementById('input-ch-subtitle').value = ch.title;
+      document.getElementById('input-ch-body').value = ch.raw;
+      document.getElementById('writer-form-heading').textContent = 'تعديل فصل محفوظ';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      updateLiveDraftWords();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetWriterForm() {
+      document.getElementById('writer-form').reset();
+      document.getElementById('edit-chapter-id').value = '';
+      document.getElementById('writer-form-heading').textContent = 'إضافة فصل جديد';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+      updateLiveDraftWords();
+    }
+
+    function confirmDeleteChapter(id) {
+      openConfirmModal('هل تريد حذف هذا الفصل من الذاكرة المحلية نهائياً؟', () => {
+        const list = getCustomChapters().filter(c => c.id !== id);
+        setCustomChapters(list);
+        renderWriterCorner();
+        showToast('تم حذف الفصل.');
+      });
+    }
+
+    function confirmRestoreDefaults() {
+      openConfirmModal('سيتم مسح جميع الفصول المضافة محلياً والإبقاء على الفصول الثلاثة الأصلية فقط. هل تريد المتابعة؟', () => {
+        setCustomChapters([]);
+        resetWriterForm();
+        renderWriterCorner();
+        showToast('تمت استعادة الإعدادات والفصول الافتراضية.');
+      });
+    }
+
+    function exportNovelTxt() {
+      const all = getAllChapters();
+      let txt = 'دَيَاجِيرُ السَّرَائِر\n';
+      txt += 'رواية فلسفية، نفسية، تحقيقية، ذات جذور إنسانية وإيمانية\n\n';
+      txt += 'السؤال الفلسفي المركزي:\n';
+      txt += '«أيهما أشد ظلمة: الأسرار التي أخفاها الناس عن الآخرين، أم الحقائق التي أخفوها عن أنفسهم؟»\n\n';
+      txt += '==================================================\n\n';
+
+      all.forEach(ch => {
+        txt += `${ch.label}\n{${ch.title}}\n\n`;
+        const cleanBody = ch.raw
+          .replace(/\[DIVIDER\]/g, '* * *')
+          .replace(/\[(NOTEBOOK_MULTI|NOTEBOOK|NOTE|INNER_VOICE|ADHAN)\]\s*/g, '')
+          .replace(/\[\/?(LAYLA_QUOTE|INLINE_INNER)\]/g, '')
+          .replace(/\s*\|\|\s*/g, '\n\n')
+          .replace(/\*([^*]+)\*/g, '$1');
+        txt += cleanBody + '\n\n==================================================\n\n';
+      });
+
+      try {
+        const blob = new Blob(['\uFEFF' + txt], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'دياجير-السرائر.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير الرواية كاملة بصيغة (.txt).');
+      } catch (e) {
+        showToast('تعذّر تصدير الملف في هذا المتصفح.');
+      }
+    }
+
+    /* =====================================================================
+       الإشعارات ونوافذ التأكيد
+       ===================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 3000);
+    }
+
+    function openConfirmModal(msg, onConfirm) {
+      pendingConfirmAction = onConfirm;
+      document.getElementById('confirm-message').textContent = msg;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+      closeConfirmModal();
+    });
+
+    /* =====================================================================
+       التهيئة الأولية عند تحميل الصفحة
+       ===================================================================== */
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.body.classList.contains('focus-mode')) {
+        toggleFocusMode(false);
+      }
+    });
+
+    (function init() {
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'dark';
+        setTheme(savedTheme);
+
+        const savedFont = parseFloat(localStorage.getItem(STORAGE_KEY_FONT));
+        if (!isNaN(savedFont)) {
+          currentFontSize = savedFont;
+          document.documentElement.style.setProperty('--reader-font-size', currentFontSize + 'rem');
+        }
+
+        const savedLine = parseInt(localStorage.getItem(STORAGE_KEY_LINE), 10);
+        if (!isNaN(savedLine) && LINE_HEIGHT_MODES[savedLine]) {
+          currentLineIdx = savedLine;
+          const mode = LINE_HEIGHT_MODES[currentLineIdx];
+          document.documentElement.style.setProperty('--reader-line-height', mode.value);
+          document.getElementById('line-height-btn').textContent = 'التباعد: ' + mode.label;
+        }
+      } catch (e) {
+        setTheme('dark');
+      }
+
+      switchVaultTab('chars');
+      switchSection('cover');
+    })();
+  </script>
+</body>
+</html>
